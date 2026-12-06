@@ -78,7 +78,7 @@ export function BackupModal({
       aria-labelledby="backup-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
     >
-      <div className="w-full max-w-lg rounded-2xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] p-6 shadow-xl space-y-5">
+      <div className="w-full max-w-lg rounded-2xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] p-6 shadow-xl space-y-5">
         <div className="flex items-center justify-between">
           <h2
             id="backup-modal-title"
@@ -90,7 +90,7 @@ export function BackupModal({
             type="button"
             onClick={onClose}
             aria-label="Đóng cài đặt"
-            className="rounded-lg p-1.5 text-[#6B7280] hover:bg-[#FFF5F7] dark:hover:bg-[#2A2026] cursor-pointer"
+            className="rounded-lg p-1.5 text-[#6B7280] hover:bg-[#FFF7FA] dark:hover:bg-[#2A2026] cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
@@ -107,18 +107,18 @@ export function BackupModal({
               type="text"
               value={targetSchool}
               onChange={(e) => setTargetSchool(e.target.value)}
-              className="flex-1 rounded-xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFFBF7] dark:bg-[#161215] px-3 py-2 text-xs text-[#374151] dark:text-[#E7DCE0]"
+              className="flex-1 rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFFDFB] dark:bg-[#161215] px-3 py-2 text-xs text-[#374151] dark:text-[#E7DCE0]"
             />
             <button
               type="submit"
-              className="rounded-xl bg-[#BE185D] px-4 py-2 text-xs font-semibold text-white hover:bg-[#9D174D] cursor-pointer"
+              className="rounded-xl bg-[#F9B4CD] dark:bg-[#F48FB1] px-4 py-2 text-xs font-semibold text-[#4D162C] dark:text-[#2B0D19] hover:bg-[#F59DBE] dark:hover:bg-[#F9A8D4] cursor-pointer"
             >
               Lưu
             </button>
           </div>
         </form>
 
-        <div className="flex items-center justify-between rounded-2xl bg-[#FFF5F7] dark:bg-[#2A2026] border border-[#F2DFE4] dark:border-[#3C2D35] p-3.5">
+        <div className="flex items-center justify-between rounded-2xl bg-[#FFF7FA] dark:bg-[#2A2026] border border-[#F7DCE8] dark:border-[#3C2D35] p-3.5">
           <div>
             <div className="text-xs font-bold text-[#1F2937] dark:text-[#FAF4F6]">
               Giao diện ban đêm dịu mắt
@@ -130,7 +130,7 @@ export function BackupModal({
           <button
             type="button"
             onClick={onToggleDarkMode}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] px-3.5 py-2 text-xs font-semibold text-[#374151] dark:text-[#E7DCE0] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] px-3.5 py-2 text-xs font-semibold text-[#374151] dark:text-[#E7DCE0] cursor-pointer"
           >
             {data.settings.darkMode ? (
               <>
@@ -139,7 +139,7 @@ export function BackupModal({
               </>
             ) : (
               <>
-                <Moon className="h-4 w-4 text-[#BE185D]" />
+                <Moon className="h-4 w-4 text-[#C94A7B]" />
                 <span>Chế độ tối</span>
               </>
             )}
@@ -147,7 +147,7 @@ export function BackupModal({
         </div>
 
         {/* Export / Import JSON */}
-        <div className="space-y-3 pt-2 border-t border-[#F2DFE4] dark:border-[#3C2D35]">
+        <div className="space-y-3 pt-2 border-t border-[#F7DCE8] dark:border-[#3C2D35]">
           <div>
             <h3 className="text-xs font-bold text-[#1F2937] dark:text-[#FAF4F6]">
               Sao lưu & Khôi phục JSON (LocalStorage)
@@ -169,7 +169,7 @@ export function BackupModal({
             <button
               type="button"
               onClick={handleExportJson}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#BE185D] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#9D174D] cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#F9B4CD] dark:bg-[#F48FB1] px-4 py-2.5 text-xs font-semibold text-[#4D162C] dark:text-[#2B0D19] hover:bg-[#F59DBE] dark:hover:bg-[#F9A8D4] cursor-pointer"
             >
               <Download className="h-4 w-4" />
               <span>Xuất bản sao lưu JSON</span>
@@ -177,7 +177,7 @@ export function BackupModal({
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFF5F7] dark:bg-[#2A2026] px-4 py-2.5 text-xs font-semibold text-[#374151] dark:text-[#E7DCE0] hover:bg-[#FCE7F3] dark:hover:bg-[#3D1F2E] cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFF7FA] dark:bg-[#2A2026] px-4 py-2.5 text-xs font-semibold text-[#374151] dark:text-[#E7DCE0] hover:bg-[#FDEAF2] dark:hover:bg-[#3D1F2E] cursor-pointer"
             >
               <Upload className="h-4 w-4" />
               <span>Nhập tệp JSON</span>
@@ -198,7 +198,7 @@ export function BackupModal({
         )}
 
         {/* Reset to default */}
-        <div className="pt-3 border-t border-[#F2DFE4] dark:border-[#3C2D35] flex items-center justify-between gap-2">
+        <div className="pt-3 border-t border-[#F7DCE8] dark:border-[#3C2D35] flex items-center justify-between gap-2">
           {!confirmReset ? (
             <button
               type="button"
@@ -237,7 +237,7 @@ export function BackupModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl px-4 py-2 text-xs font-semibold text-[#374151] dark:text-[#E7DCE0] hover:bg-[#FFF5F7] dark:hover:bg-[#2A2026] cursor-pointer"
+            className="rounded-xl px-4 py-2 text-xs font-semibold text-[#374151] dark:text-[#E7DCE0] hover:bg-[#FFF7FA] dark:hover:bg-[#2A2026] cursor-pointer"
           >
             Đóng
           </button>

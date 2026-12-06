@@ -249,7 +249,7 @@ export default function App() {
   const unresolvedMistakesCount = data.mistakes.filter((m) => !m.resolved).length;
 
   return (
-    <div className="min-h-screen bg-[#FFFBF7] dark:bg-[#161215] text-[#374151] dark:text-[#E7DCE0] transition-colors">
+    <div className="min-h-screen bg-[#FFFDFB] dark:bg-[#161215] text-[#374151] dark:text-[#E7DCE0] transition-colors">
       <Header
         activeTab={activeTab}
         onSelectTab={(tab) => {
@@ -351,8 +351,8 @@ export default function App() {
         )}
       </main>
 
-      <footer className="mx-auto max-w-[1200px] px-4 py-6 sm:px-6 border-t border-[#F2DFE4] dark:border-[#3C2D35] flex flex-wrap items-center justify-between gap-2 text-xs text-[#6B7280] dark:text-[#B6A3AB]">
-        <span>BioSprint 30 · Lộ trình ôn thi HSG Sinh học 12 tỉnh Phú Thọ (GDPT 2018)</span>
+      <footer className="mx-auto max-w-[1200px] px-4 py-6 sm:px-6 border-t border-[#F7DCE8] dark:border-[#3C2D35] flex flex-wrap items-center justify-between gap-2 text-xs text-[#6B7280] dark:text-[#B6A3AB]">
+        <span>BioBee · Lộ trình ôn thi HSG Sinh học 12 tỉnh Phú Thọ (GDPT 2018)</span>
         <span>Dữ liệu được lưu cục bộ trên trình duyệt của bạn</span>
       </footer>
 

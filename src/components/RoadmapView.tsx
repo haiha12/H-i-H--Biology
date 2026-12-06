@@ -42,7 +42,7 @@ const STATUS_META: Record<
   not_started: {
     label: 'Chưa học',
     textClass: 'text-[#6B7280] dark:text-[#B6A3AB]',
-    surfaceClass: 'bg-white dark:bg-[#211A1E] border-[#F2DFE4] dark:border-[#3C2D35]',
+    surfaceClass: 'bg-white dark:bg-[#211A1E] border-[#F7DCE8] dark:border-[#3C2D35]',
   },
   in_progress: {
     label: 'Đang ôn',
@@ -125,7 +125,7 @@ export function RoadmapView({
   return (
     <div className="space-y-6">
       {/* Top Controls & Smart Busy Allocation */}
-      <section className="rounded-2xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] shadow-sm p-5 sm:p-6 space-y-4">
+      <section className="rounded-2xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] shadow-sm p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="text-xl font-bold text-[#1F2937] dark:text-[#FAF4F6]">
@@ -139,7 +139,7 @@ export function RoadmapView({
           <button
             type="button"
             onClick={() => setShowBusyConfig((prev) => !prev)}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFF5F7] dark:bg-[#2A2026] px-4 py-2 text-xs font-semibold text-[#BE185D] dark:text-[#F472B6] hover:bg-[#FCE7F3] dark:hover:bg-[#3D1F2E] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFF7FA] dark:bg-[#2A2026] px-4 py-2 text-xs font-semibold text-[#C94A7B] dark:text-[#F9A8D4] hover:bg-[#FDEAF2] dark:hover:bg-[#3D1F2E] transition-colors cursor-pointer"
           >
             <CalendarClock className="h-4 w-4" />
             <span>Phân bổ lịch bận ({busySlots.length} khung giờ)</span>
@@ -147,14 +147,14 @@ export function RoadmapView({
         </div>
 
         {/* Week Filter Segmented Tabs */}
-        <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[#F2DFE4] dark:border-[#3C2D35]">
+        <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[#F7DCE8] dark:border-[#3C2D35]">
           <button
             type="button"
             onClick={() => setActiveWeek('all')}
             className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
               activeWeek === 'all'
-                ? 'bg-[#BE185D] text-white'
-                : 'bg-[#FFF5F7] dark:bg-[#2A2026] text-[#374151] dark:text-[#E7DCE0] hover:bg-[#FCE7F3] dark:hover:bg-[#3D1F2E]'
+                ? 'bg-[#F9B4CD] dark:bg-[#F48FB1] text-[#4D162C] dark:text-[#2B0D19]'
+                : 'bg-[#FFF7FA] dark:bg-[#2A2026] text-[#374151] dark:text-[#E7DCE0] hover:bg-[#FDEAF2] dark:hover:bg-[#3D1F2E]'
             }`}
           >
             Tất cả 4 tuần
@@ -166,8 +166,8 @@ export function RoadmapView({
               onClick={() => setActiveWeek(wId)}
               className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                 activeWeek === wId
-                  ? 'bg-[#BE185D] text-white'
-                  : 'bg-[#FFF5F7] dark:bg-[#2A2026] text-[#374151] dark:text-[#E7DCE0] hover:bg-[#FCE7F3] dark:hover:bg-[#3D1F2E]'
+                  ? 'bg-[#F9B4CD] dark:bg-[#F48FB1] text-[#4D162C] dark:text-[#2B0D19]'
+                  : 'bg-[#FFF7FA] dark:bg-[#2A2026] text-[#374151] dark:text-[#E7DCE0] hover:bg-[#FDEAF2] dark:hover:bg-[#3D1F2E]'
               }`}
             >
               Tuần {wId}
@@ -177,7 +177,7 @@ export function RoadmapView({
 
         {/* Smart Busy Schedule Configurator */}
         {showBusyConfig && (
-          <div className="rounded-2xl bg-[#FFF5F7] dark:bg-[#2A2026] border border-[#F2DFE4] dark:border-[#3C2D35] p-4 sm:p-5 space-y-4">
+          <div className="rounded-2xl bg-[#FFF7FA] dark:bg-[#2A2026] border border-[#F7DCE8] dark:border-[#3C2D35] p-4 sm:p-5 space-y-4">
             <div className="flex items-start justify-between gap-2">
               <div>
                 <h3 className="text-sm font-bold text-[#1F2937] dark:text-[#FAF4F6]">
@@ -201,7 +201,7 @@ export function RoadmapView({
               {busySlots.map((slot) => (
                 <div
                   key={slot.id}
-                  className="flex items-center justify-between gap-2 rounded-xl bg-white dark:bg-[#211A1E] border border-[#F2DFE4] dark:border-[#3C2D35] px-3 py-2 text-xs"
+                  className="flex items-center justify-between gap-2 rounded-xl bg-white dark:bg-[#211A1E] border border-[#F7DCE8] dark:border-[#3C2D35] px-3 py-2 text-xs"
                 >
                   <div className="min-w-0">
                     <div className="font-semibold text-[#1F2937] dark:text-[#FAF4F6] truncate">
@@ -225,7 +225,7 @@ export function RoadmapView({
 
             <form
               onSubmit={handleCreateBusySlot}
-              className="flex flex-wrap items-end gap-2.5 pt-2 border-t border-[#F2DFE4] dark:border-[#3C2D35]"
+              className="flex flex-wrap items-end gap-2.5 pt-2 border-t border-[#F7DCE8] dark:border-[#3C2D35]"
             >
               <div>
                 <label htmlFor="busy-weekday" className="block text-xs font-medium text-[#374151] dark:text-[#E7DCE0] mb-1">
@@ -235,7 +235,7 @@ export function RoadmapView({
                   id="busy-weekday"
                   value={newWeekday}
                   onChange={(e) => setNewWeekday(Number(e.target.value) as WeekdayIndex)}
-                  className="rounded-xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] px-3 py-2 text-xs text-[#374151] dark:text-[#E7DCE0]"
+                  className="rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] px-3 py-2 text-xs text-[#374151] dark:text-[#E7DCE0]"
                 >
                   {([1, 2, 3, 4, 5, 6, 0] as WeekdayIndex[]).map((wd) => (
                     <option key={wd} value={wd}>
@@ -252,7 +252,7 @@ export function RoadmapView({
                   id="busy-period"
                   value={newPeriod}
                   onChange={(e) => setNewPeriod(e.target.value as BusyPeriod)}
-                  className="rounded-xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] px-3 py-2 text-xs text-[#374151] dark:text-[#E7DCE0]"
+                  className="rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] px-3 py-2 text-xs text-[#374151] dark:text-[#E7DCE0]"
                 >
                   {(Object.keys(BUSY_PERIOD_LABELS) as BusyPeriod[]).map((p) => (
                     <option key={p} value={p}>
@@ -271,12 +271,12 @@ export function RoadmapView({
                   value={newBusyLabel}
                   onChange={(e) => setNewBusyLabel(e.target.value)}
                   placeholder="Ví dụ: Học thêm Toán / Thực hành đội tuyển"
-                  className="w-full rounded-xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] px-3 py-2 text-xs text-[#374151] dark:text-[#E7DCE0]"
+                  className="w-full rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] px-3 py-2 text-xs text-[#374151] dark:text-[#E7DCE0]"
                 />
               </div>
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#BE185D] px-4 py-2 text-xs font-semibold text-white hover:bg-[#9D174D] cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#F9B4CD] dark:bg-[#F48FB1] px-4 py-2 text-xs font-semibold text-[#4D162C] dark:text-[#2B0D19] hover:bg-[#F59DBE] cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>Thêm lịch bận</span>
@@ -303,7 +303,7 @@ export function RoadmapView({
                   {meta.daysRange} · {meta.subtitle}
                 </p>
               </div>
-              <span className="text-xs font-semibold font-mono-tabular text-[#BE185D] dark:text-[#F472B6]">
+              <span className="text-xs font-semibold font-mono-tabular text-[#C94A7B] dark:text-[#F9A8D4]">
                 Hoàn thành {doneCount}/{daysInWeek.length} ngày
               </span>
             </div>
@@ -318,7 +318,7 @@ export function RoadmapView({
                   <article
                     key={day.dayNumber}
                     className={`rounded-2xl border p-4 shadow-sm flex flex-col justify-between gap-3 transition-colors ${statusInfo.surfaceClass} ${
-                      isSelectedToday ? 'ring-2 ring-[#BE185D]/50 dark:ring-[#F472B6]/50' : ''
+                      isSelectedToday ? 'ring-2 ring-[#F28BB2]/70 dark:ring-[#F9A8D4]/50' : ''
                     }`}
                   >
                     <div className="space-y-2">
@@ -340,7 +340,7 @@ export function RoadmapView({
                       </p>
 
                       {workload.isLightDay && (
-                        <div className="flex items-center gap-1.5 text-xs font-semibold text-[#9D174D] dark:text-[#F9A8D4]">
+                        <div className="flex items-center gap-1.5 text-xs font-semibold text-[#C94A7B] dark:text-[#F9A8D4]">
                           <Coffee className="h-3.5 w-3.5 shrink-0" />
                           <span>
                             Ngày ôn nhẹ / Củng cố ({workload.recommendedMinutes}p)
@@ -349,7 +349,7 @@ export function RoadmapView({
                       )}
                     </div>
 
-                    <div className="pt-3 border-t border-[#F2DFE4] dark:border-[#3C2D35] flex items-center justify-between gap-2">
+                    <div className="pt-3 border-t border-[#F7DCE8] dark:border-[#3C2D35] flex items-center justify-between gap-2">
                       <div className="flex items-center gap-1 text-xs font-mono-tabular text-[#6B7280] dark:text-[#B6A3AB]">
                         <Clock className="h-3.5 w-3.5" />
                         <span>{workload.recommendedMinutes} phút</span>
@@ -369,7 +369,7 @@ export function RoadmapView({
                           }}
                           aria-label={`Đổi trạng thái Ngày ${day.dayNumber}`}
                           title="Đổi nhanh trạng thái"
-                          className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-[#374151] dark:text-[#E7DCE0] hover:bg-[#FCE7F3] dark:hover:bg-[#3D1F2E] cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-[#374151] dark:text-[#E7DCE0] hover:bg-[#FDEAF2] dark:hover:bg-[#3D1F2E] cursor-pointer"
                         >
                           <Check className="h-3.5 w-3.5 text-[#059669] dark:text-emerald-400" />
                           <span>Đánh dấu</span>
@@ -379,7 +379,7 @@ export function RoadmapView({
                           type="button"
                           onClick={() => openDayEditor(day)}
                           aria-label={`Chỉnh sửa Ngày ${day.dayNumber}`}
-                          className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-[#BE185D] dark:text-[#F472B6] hover:bg-[#FCE7F3] dark:hover:bg-[#3D1F2E] cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-[#C94A7B] dark:text-[#F9A8D4] hover:bg-[#FDEAF2] dark:hover:bg-[#3D1F2E] cursor-pointer"
                         >
                           <Edit3 className="h-3.5 w-3.5" />
                           <span>Sửa</span>
@@ -392,8 +392,8 @@ export function RoadmapView({
                       onClick={() => onSelectDayForTodo(day.dayNumber)}
                       className={`w-full rounded-xl py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                         isSelectedToday
-                          ? 'bg-[#BE185D] text-white'
-                          : 'bg-[#FFF5F7] dark:bg-[#2A2026] text-[#374151] dark:text-[#E7DCE0] hover:bg-[#FCE7F3] dark:hover:bg-[#3D1F2E]'
+                          ? 'bg-[#F9B4CD] dark:bg-[#F48FB1] text-[#4D162C] dark:text-[#2B0D19]'
+                          : 'bg-[#FFF7FA] dark:bg-[#2A2026] text-[#374151] dark:text-[#E7DCE0] hover:bg-[#FDEAF2] dark:hover:bg-[#3D1F2E]'
                       }`}
                     >
                       {isSelectedToday ? 'Đang chọn làm mục tiêu hôm nay' : 'Chọn làm To-Do ngày này'}
@@ -414,7 +414,7 @@ export function RoadmapView({
           aria-labelledby="day-editor-title"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4"
         >
-          <div className="w-full max-w-lg rounded-2xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] p-6 shadow-lg space-y-4">
+          <div className="w-full max-w-lg rounded-2xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] p-6 shadow-lg space-y-4">
             <div className="flex items-center justify-between">
               <h3
                 id="day-editor-title"
@@ -426,7 +426,7 @@ export function RoadmapView({
                 type="button"
                 onClick={() => setEditingDay(null)}
                 aria-label="Đóng hộp thoại chỉnh sửa ngày"
-                className="rounded-lg p-1.5 text-[#6B7280] hover:bg-[#FFF5F7] dark:hover:bg-[#2A2026] cursor-pointer"
+                className="rounded-lg p-1.5 text-[#6B7280] hover:bg-[#FFF7FA] dark:hover:bg-[#2A2026] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -442,7 +442,7 @@ export function RoadmapView({
                   type="text"
                   value={editTitle}
                   onChange={(e) => setEditTitle(e.target.value)}
-                  className="w-full rounded-xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFFBF7] dark:bg-[#161215] px-3.5 py-2 text-sm text-[#374151] dark:text-[#E7DCE0]"
+                  className="w-full rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFFDFB] dark:bg-[#161215] px-3.5 py-2 text-sm text-[#374151] dark:text-[#E7DCE0]"
                 />
               </div>
 
@@ -455,7 +455,7 @@ export function RoadmapView({
                   type="text"
                   value={editTopicsText}
                   onChange={(e) => setEditTopicsText(e.target.value)}
-                  className="w-full rounded-xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFFBF7] dark:bg-[#161215] px-3.5 py-2 text-sm text-[#374151] dark:text-[#E7DCE0]"
+                  className="w-full rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFFDFB] dark:bg-[#161215] px-3.5 py-2 text-sm text-[#374151] dark:text-[#E7DCE0]"
                 />
               </div>
 
@@ -468,7 +468,7 @@ export function RoadmapView({
                   rows={3}
                   value={editNotes}
                   onChange={(e) => setEditNotes(e.target.value)}
-                  className="w-full rounded-xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFFBF7] dark:bg-[#161215] px-3.5 py-2 text-sm text-[#374151] dark:text-[#E7DCE0]"
+                  className="w-full rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFFDFB] dark:bg-[#161215] px-3.5 py-2 text-sm text-[#374151] dark:text-[#E7DCE0]"
                 />
               </div>
 
@@ -481,7 +481,7 @@ export function RoadmapView({
                     id="edit-day-status"
                     value={editStatus}
                     onChange={(e) => setEditStatus(e.target.value as StudyStatus)}
-                    className="w-full rounded-xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFFBF7] dark:bg-[#161215] px-3 py-2 text-sm text-[#374151] dark:text-[#E7DCE0]"
+                    className="w-full rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFFDFB] dark:bg-[#161215] px-3 py-2 text-sm text-[#374151] dark:text-[#E7DCE0]"
                   >
                     <option value="not_started">Chưa học</option>
                     <option value="in_progress">Đang ôn</option>
@@ -499,7 +499,7 @@ export function RoadmapView({
                     max={480}
                     value={editMinutes}
                     onChange={(e) => setEditMinutes(Number(e.target.value))}
-                    className="w-full rounded-xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFFBF7] dark:bg-[#161215] px-3 py-2 text-sm font-mono-tabular text-[#374151] dark:text-[#E7DCE0]"
+                    className="w-full rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFFDFB] dark:bg-[#161215] px-3 py-2 text-sm font-mono-tabular text-[#374151] dark:text-[#E7DCE0]"
                   />
                 </div>
               </div>
@@ -509,22 +509,22 @@ export function RoadmapView({
                   type="checkbox"
                   checked={editManualLight}
                   onChange={(e) => setEditManualLight(e.target.checked)}
-                  className="h-4 w-4 accent-[#BE185D] rounded"
+                  className="h-4 w-4 accent-[#E87CA6] rounded"
                 />
                 <span>Đánh dấu thủ công là “Ngày ôn nhẹ / Củng cố”</span>
               </label>
 
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#F2DFE4] dark:border-[#3C2D35]">
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#F7DCE8] dark:border-[#3C2D35]">
                 <button
                   type="button"
                   onClick={() => setEditingDay(null)}
-                  className="rounded-xl px-4 py-2 text-sm font-semibold text-[#6B7280] hover:bg-[#FFF5F7] dark:hover:bg-[#2A2026] cursor-pointer"
+                  className="rounded-xl px-4 py-2 text-sm font-semibold text-[#6B7280] hover:bg-[#FFF7FA] dark:hover:bg-[#2A2026] cursor-pointer"
                 >
                   Hủy
                 </button>
                 <button
                   type="submit"
-                  className="rounded-xl bg-[#BE185D] px-5 py-2 text-sm font-semibold text-white hover:bg-[#9D174D] cursor-pointer"
+                  className="rounded-xl bg-[#F9B4CD] dark:bg-[#F48FB1] px-5 py-2 text-sm font-semibold text-[#4D162C] dark:text-[#2B0D19] hover:bg-[#F59DBE] cursor-pointer"
                 >
                   Lưu thay đổi
                 </button>

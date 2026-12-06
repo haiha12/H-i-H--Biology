@@ -84,9 +84,9 @@ export function OverviewDashboard({
 
       {/* Quick Action Strip & Today's Focus */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="rounded-2xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] shadow-sm p-5 flex flex-col justify-between gap-3">
+        <div className="rounded-2xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] shadow-sm p-5 flex flex-col justify-between gap-3">
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#BE185D] dark:text-[#F472B6]">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#C94A7B] dark:text-[#F9A8D4]">
               <CalendarCheck2 className="h-4 w-4" />
               <span>Trọng tâm Ngày {focusDay.dayNumber} · {workload.dateLabel}</span>
             </div>
@@ -102,16 +102,16 @@ export function OverviewDashboard({
           <button
             type="button"
             onClick={() => onSelectTab('roadmap')}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#BE185D] dark:text-[#F472B6] hover:underline cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C94A7B] dark:text-[#F9A8D4] hover:underline cursor-pointer"
           >
             <span>Xem toàn bộ lộ trình 30 ngày</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
 
-        <div className="rounded-2xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] shadow-sm p-5 flex flex-col justify-between gap-3">
+        <div className="rounded-2xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] shadow-sm p-5 flex flex-col justify-between gap-3">
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#BE185D] dark:text-[#F472B6]">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#C94A7B] dark:text-[#F9A8D4]">
               <FileSpreadsheet className="h-4 w-4" />
               <span>Phòng luyện đề GDPT 2018</span>
             </div>
@@ -119,14 +119,14 @@ export function OverviewDashboard({
               {examsCount} đề sẵn sàng trong kho
             </h2>
             <p className="mt-1 text-xs text-[#6B7280] dark:text-[#B6A3AB]">
-              Tải lên file Word (.docx) hoặc PDF (.pdf) và thi thử 150 phút với bảng số liệu 2 cột.
+              Tải lên file Word (.doc, .docx) hoặc PDF (.pdf) và thi thử 150 phút với bảng số liệu 2 cột.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={onStartSampleExam}
-              className="rounded-xl bg-[#BE185D] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#9D174D] cursor-pointer"
+              className="rounded-xl bg-[#F9B4CD] dark:bg-[#F48FB1] px-3.5 py-1.5 text-xs font-semibold text-[#4D162C] dark:text-[#2B0D19] hover:bg-[#F59DBE] cursor-pointer"
             >
               Thi thử đề mẫu ngay
             </button>
@@ -140,9 +140,9 @@ export function OverviewDashboard({
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] shadow-sm p-5 flex flex-col justify-between gap-3">
+        <div className="rounded-2xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] shadow-sm p-5 flex flex-col justify-between gap-3">
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#BE185D] dark:text-[#F472B6]">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#C94A7B] dark:text-[#F9A8D4]">
               <BookMarked className="h-4 w-4" />
               <span>Sổ tay lỗi sai</span>
             </div>
@@ -156,7 +156,7 @@ export function OverviewDashboard({
           <button
             type="button"
             onClick={() => onSelectTab('mistakes')}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#BE185D] dark:text-[#F472B6] hover:underline cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C94A7B] dark:text-[#F9A8D4] hover:underline cursor-pointer"
           >
             <span>Mở Sổ tay lỗi sai</span>
             <ArrowRight className="h-3.5 w-3.5" />

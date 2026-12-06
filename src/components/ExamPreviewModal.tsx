@@ -139,9 +139,9 @@ export function ExamPreviewModal({
       aria-labelledby="preview-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3 sm:p-6"
     >
-      <div className="flex max-h-[92vh] w-full max-w-5xl flex-col rounded-2xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFFBF7] dark:bg-[#161215] shadow-xl overflow-hidden">
+      <div className="flex max-h-[92vh] w-full max-w-5xl flex-col rounded-2xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFFDFB] dark:bg-[#161215] shadow-xl overflow-hidden">
         {/* Modal Header */}
-        <div className="flex items-center justify-between gap-4 border-b border-[#F2DFE4] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] px-5 py-4">
+        <div className="flex items-center justify-between gap-4 border-b border-[#F7DCE8] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] px-5 py-4">
           <div>
             <h2
               id="preview-modal-title"
@@ -157,14 +157,14 @@ export function ExamPreviewModal({
             type="button"
             onClick={onCancel}
             aria-label="Đóng cửa sổ xem trước đề"
-            className="rounded-xl p-2 text-[#6B7280] hover:bg-[#FFF5F7] dark:hover:bg-[#2A2026] cursor-pointer"
+            className="rounded-xl p-2 text-[#6B7280] hover:bg-[#FFF7FA] dark:hover:bg-[#2A2026] cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
         {/* Exam Metadata & Quick Key Bar */}
-        <div className="border-b border-[#F2DFE4] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] px-5 py-3.5 space-y-3">
+        <div className="border-b border-[#F7DCE8] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] px-5 py-3.5 space-y-3">
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
             <div className="sm:col-span-6">
               <label htmlFor="preview-exam-title" className="block text-xs font-semibold text-[#374151] dark:text-[#E7DCE0] mb-1">
@@ -175,7 +175,7 @@ export function ExamPreviewModal({
                 type="text"
                 value={exam.title}
                 onChange={(e) => setExam((prev) => ({ ...prev, title: e.target.value }))}
-                className="w-full rounded-xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFFBF7] dark:bg-[#161215] px-3 py-1.5 text-sm text-[#374151] dark:text-[#E7DCE0]"
+                className="w-full rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFFDFB] dark:bg-[#161215] px-3 py-1.5 text-sm text-[#374151] dark:text-[#E7DCE0]"
               />
             </div>
             <div className="sm:col-span-4">
@@ -187,7 +187,7 @@ export function ExamPreviewModal({
                 type="text"
                 value={exam.yearOrTag}
                 onChange={(e) => setExam((prev) => ({ ...prev, yearOrTag: e.target.value }))}
-                className="w-full rounded-xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFFBF7] dark:bg-[#161215] px-3 py-1.5 text-sm text-[#374151] dark:text-[#E7DCE0]"
+                className="w-full rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFFDFB] dark:bg-[#161215] px-3 py-1.5 text-sm text-[#374151] dark:text-[#E7DCE0]"
               />
             </div>
             <div className="sm:col-span-2">
@@ -203,14 +203,14 @@ export function ExamPreviewModal({
                 onChange={(e) =>
                   setExam((prev) => ({ ...prev, durationMinutes: Number(e.target.value) || 150 }))
                 }
-                className="w-full rounded-xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFFBF7] dark:bg-[#161215] px-3 py-1.5 text-sm font-mono-tabular text-[#374151] dark:text-[#E7DCE0]"
+                className="w-full rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFFDFB] dark:bg-[#161215] px-3 py-1.5 text-sm font-mono-tabular text-[#374151] dark:text-[#E7DCE0]"
               />
             </div>
           </div>
 
           {/* Part Switcher & Quick Answer Key */}
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <div className="flex items-center gap-1 rounded-xl bg-[#FFF5F7] dark:bg-[#2A2026] p-1 border border-[#F2DFE4] dark:border-[#3C2D35]">
+            <div className="flex items-center gap-1 rounded-xl bg-[#FFF7FA] dark:bg-[#2A2026] p-1 border border-[#F7DCE8] dark:border-[#3C2D35]">
               {(['part1', 'part2', 'part3'] as ExamPartType[]).map((p) => (
                 <button
                   key={p}
@@ -218,7 +218,7 @@ export function ExamPreviewModal({
                   onClick={() => setActivePart(p)}
                   className={`rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors ${
                     activePart === p
-                      ? 'bg-white dark:bg-[#211A1E] text-[#BE185D] dark:text-[#F472B6] shadow-sm'
+                      ? 'bg-white dark:bg-[#211A1E] text-[#C94A7B] dark:text-[#F9A8D4] shadow-sm'
                       : 'text-[#6B7280] dark:text-[#B6A3AB]'
                   }`}
                 >
@@ -239,12 +239,12 @@ export function ExamPreviewModal({
                   onChange={(e) => setQuickKeyP1(e.target.value)}
                   aria-label="Nhập nhanh chuỗi đáp án Phần I"
                   placeholder="Nhập nhanh đáp án: 1A 2B 3C 4D..."
-                  className="flex-1 rounded-xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFFBF7] dark:bg-[#161215] px-3 py-1.5 text-xs text-[#374151] dark:text-[#E7DCE0]"
+                  className="flex-1 rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFFDFB] dark:bg-[#161215] px-3 py-1.5 text-xs text-[#374151] dark:text-[#E7DCE0]"
                 />
                 <button
                   type="button"
                   onClick={handleApplyP1Key}
-                  className="inline-flex items-center gap-1 rounded-xl bg-[#FFF5F7] dark:bg-[#2A2026] border border-[#F2DFE4] dark:border-[#3C2D35] px-3 py-1.5 text-xs font-semibold text-[#BE185D] dark:text-[#F472B6] hover:bg-[#FCE7F3] cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1 rounded-xl bg-[#FFF7FA] dark:bg-[#2A2026] border border-[#F7DCE8] dark:border-[#3C2D35] px-3 py-1.5 text-xs font-semibold text-[#C94A7B] dark:text-[#F9A8D4] hover:bg-[#FDEAF2] cursor-pointer whitespace-nowrap"
                 >
                   <Wand2 className="h-3.5 w-3.5" />
                   <span>Áp dụng</span>
@@ -260,12 +260,12 @@ export function ExamPreviewModal({
                   onChange={(e) => setQuickKeyP2(e.target.value)}
                   aria-label="Nhập nhanh chuỗi đáp án Phần II"
                   placeholder="Nhập nhanh Đ/S: 1: Đ-S-Đ-S  2: S-Đ-Đ-Đ..."
-                  className="flex-1 rounded-xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFFBF7] dark:bg-[#161215] px-3 py-1.5 text-xs text-[#374151] dark:text-[#E7DCE0]"
+                  className="flex-1 rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFFDFB] dark:bg-[#161215] px-3 py-1.5 text-xs text-[#374151] dark:text-[#E7DCE0]"
                 />
                 <button
                   type="button"
                   onClick={handleApplyP2Key}
-                  className="inline-flex items-center gap-1 rounded-xl bg-[#FFF5F7] dark:bg-[#2A2026] border border-[#F2DFE4] dark:border-[#3C2D35] px-3 py-1.5 text-xs font-semibold text-[#BE185D] dark:text-[#F472B6] hover:bg-[#FCE7F3] cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1 rounded-xl bg-[#FFF7FA] dark:bg-[#2A2026] border border-[#F7DCE8] dark:border-[#3C2D35] px-3 py-1.5 text-xs font-semibold text-[#C94A7B] dark:text-[#F9A8D4] hover:bg-[#FDEAF2] cursor-pointer whitespace-nowrap"
                 >
                   <Wand2 className="h-3.5 w-3.5" />
                   <span>Áp dụng</span>
@@ -288,10 +288,10 @@ export function ExamPreviewModal({
               {exam.part1.map((q) => (
                 <div
                   key={q.id}
-                  className="rounded-2xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] p-4 space-y-3"
+                  className="rounded-2xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] p-4 space-y-3"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-[#BE185D] dark:text-[#F472B6]">
+                    <span className="text-xs font-bold text-[#C94A7B] dark:text-[#F9A8D4]">
                       Câu {q.number} · Phần I
                     </span>
                     <div className="flex items-center gap-2">
@@ -299,7 +299,7 @@ export function ExamPreviewModal({
                         value={q.topic}
                         onChange={(e) => updatePart1Question(q.id, { topic: e.target.value })}
                         aria-label={`Chuyên đề câu ${q.number}`}
-                        className="rounded-lg border border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFFBF7] dark:bg-[#161215] px-2.5 py-1 text-xs text-[#374151] dark:text-[#E7DCE0]"
+                        className="rounded-lg border border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFFDFB] dark:bg-[#161215] px-2.5 py-1 text-xs text-[#374151] dark:text-[#E7DCE0]"
                       >
                         {BIOLOGY_TOPICS.map((t) => (
                           <option key={t} value={t}>
@@ -328,7 +328,7 @@ export function ExamPreviewModal({
                     value={q.prompt}
                     onChange={(e) => updatePart1Question(q.id, { prompt: e.target.value })}
                     placeholder="Nội dung câu hỏi..."
-                    className="w-full rounded-xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFFBF7] dark:bg-[#161215] px-3 py-2 text-sm text-[#374151] dark:text-[#E7DCE0]"
+                    className="w-full rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFFDFB] dark:bg-[#161215] px-3 py-2 text-sm text-[#374151] dark:text-[#E7DCE0]"
                   />
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -340,7 +340,7 @@ export function ExamPreviewModal({
                           className={`h-8 w-8 rounded-lg text-xs font-bold shrink-0 cursor-pointer transition-colors ${
                             q.correctAnswer === optKey
                               ? 'bg-[#059669] text-white'
-                              : 'bg-[#FFF5F7] dark:bg-[#2A2026] text-[#374151] dark:text-[#E7DCE0] border border-[#F2DFE4] dark:border-[#3C2D35]'
+                              : 'bg-[#FFF7FA] dark:bg-[#2A2026] text-[#374151] dark:text-[#E7DCE0] border border-[#F7DCE8] dark:border-[#3C2D35]'
                           }`}
                           title="Chọn làm đáp án đúng"
                         >
@@ -355,7 +355,7 @@ export function ExamPreviewModal({
                             })
                           }
                           placeholder={`Phương án ${optKey}`}
-                          className="flex-1 rounded-xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFFBF7] dark:bg-[#161215] px-2.5 py-1.5 text-xs text-[#374151] dark:text-[#E7DCE0]"
+                          className="flex-1 rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFFDFB] dark:bg-[#161215] px-2.5 py-1.5 text-xs text-[#374151] dark:text-[#E7DCE0]"
                         />
                       </div>
                     ))}
@@ -366,7 +366,7 @@ export function ExamPreviewModal({
               <button
                 type="button"
                 onClick={() => addEmptyQuestion('part1')}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-dashed border-[#BE185D]/50 px-4 py-2 text-xs font-semibold text-[#BE185D] dark:text-[#F472B6] hover:bg-[#FFF5F7] dark:hover:bg-[#2A2026] cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-dashed border-[#F28BB2]/60 px-4 py-2 text-xs font-semibold text-[#C94A7B] dark:text-[#F9A8D4] hover:bg-[#FFF7FA] dark:hover:bg-[#2A2026] cursor-pointer"
               >
                 <Plus className="h-4 w-4" />
                 <span>Thêm câu Phần I</span>
@@ -379,17 +379,17 @@ export function ExamPreviewModal({
               {exam.part2.map((q) => (
                 <div
                   key={q.id}
-                  className="rounded-2xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] p-4 space-y-3"
+                  className="rounded-2xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] p-4 space-y-3"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-[#BE185D] dark:text-[#F472B6]">
+                    <span className="text-xs font-bold text-[#C94A7B] dark:text-[#F9A8D4]">
                       Câu {q.number} · Phần II (Đúng/Sai)
                     </span>
                     <div className="flex items-center gap-2">
                       <select
                         value={q.topic}
                         onChange={(e) => updatePart2Question(q.id, { topic: e.target.value })}
-                        className="rounded-lg border border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFFBF7] dark:bg-[#161215] px-2.5 py-1 text-xs text-[#374151] dark:text-[#E7DCE0]"
+                        className="rounded-lg border border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFFDFB] dark:bg-[#161215] px-2.5 py-1 text-xs text-[#374151] dark:text-[#E7DCE0]"
                       >
                         {BIOLOGY_TOPICS.map((t) => (
                           <option key={t} value={t}>
@@ -418,7 +418,7 @@ export function ExamPreviewModal({
                     value={q.passage || ''}
                     onChange={(e) => updatePart2Question(q.id, { passage: e.target.value })}
                     placeholder="Đoạn dẫn / Bối cảnh thí nghiệm (hiển thị ở cột trái khi làm bài)..."
-                    className="w-full rounded-xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFFBF7] dark:bg-[#161215] px-3 py-2 text-xs text-[#374151] dark:text-[#E7DCE0]"
+                    className="w-full rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFFDFB] dark:bg-[#161215] px-3 py-2 text-xs text-[#374151] dark:text-[#E7DCE0]"
                   />
 
                   <input
@@ -426,7 +426,7 @@ export function ExamPreviewModal({
                     value={q.prompt}
                     onChange={(e) => updatePart2Question(q.id, { prompt: e.target.value })}
                     placeholder="Câu dẫn chính..."
-                    className="w-full rounded-xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFFBF7] dark:bg-[#161215] px-3 py-1.5 text-sm text-[#374151] dark:text-[#E7DCE0]"
+                    className="w-full rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFFDFB] dark:bg-[#161215] px-3 py-1.5 text-sm text-[#374151] dark:text-[#E7DCE0]"
                   />
 
                   <div className="space-y-2">
@@ -444,7 +444,7 @@ export function ExamPreviewModal({
                             );
                             updatePart2Question(q.id, { statements: updated });
                           }}
-                          className="flex-1 rounded-xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFFBF7] dark:bg-[#161215] px-2.5 py-1.5 text-xs text-[#374151] dark:text-[#E7DCE0]"
+                          className="flex-1 rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFFDFB] dark:bg-[#161215] px-2.5 py-1.5 text-xs text-[#374151] dark:text-[#E7DCE0]"
                         />
                         <button
                           type="button"
@@ -471,7 +471,7 @@ export function ExamPreviewModal({
               <button
                 type="button"
                 onClick={() => addEmptyQuestion('part2')}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-dashed border-[#BE185D]/50 px-4 py-2 text-xs font-semibold text-[#BE185D] dark:text-[#F472B6] hover:bg-[#FFF5F7] dark:hover:bg-[#2A2026] cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-dashed border-[#F28BB2]/60 px-4 py-2 text-xs font-semibold text-[#C94A7B] dark:text-[#F9A8D4] hover:bg-[#FFF7FA] dark:hover:bg-[#2A2026] cursor-pointer"
               >
                 <Plus className="h-4 w-4" />
                 <span>Thêm câu Phần II</span>
@@ -484,17 +484,17 @@ export function ExamPreviewModal({
               {exam.part3.map((q) => (
                 <div
                   key={q.id}
-                  className="rounded-2xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] p-4 space-y-3"
+                  className="rounded-2xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] p-4 space-y-3"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-[#BE185D] dark:text-[#F472B6]">
+                    <span className="text-xs font-bold text-[#C94A7B] dark:text-[#F9A8D4]">
                       Câu {q.number} · Phần III (Trả lời ngắn / Tự luận)
                     </span>
                     <div className="flex items-center gap-2">
                       <select
                         value={q.topic}
                         onChange={(e) => updatePart3Question(q.id, { topic: e.target.value })}
-                        className="rounded-lg border border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFFBF7] dark:bg-[#161215] px-2.5 py-1 text-xs text-[#374151] dark:text-[#E7DCE0]"
+                        className="rounded-lg border border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFFDFB] dark:bg-[#161215] px-2.5 py-1 text-xs text-[#374151] dark:text-[#E7DCE0]"
                       >
                         {BIOLOGY_TOPICS.map((t) => (
                           <option key={t} value={t}>
@@ -523,7 +523,7 @@ export function ExamPreviewModal({
                     value={q.prompt}
                     onChange={(e) => updatePart3Question(q.id, { prompt: e.target.value })}
                     placeholder="Đề bài câu trả lời ngắn / tự luận..."
-                    className="w-full rounded-xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFFBF7] dark:bg-[#161215] px-3 py-2 text-sm text-[#374151] dark:text-[#E7DCE0]"
+                    className="w-full rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFFDFB] dark:bg-[#161215] px-3 py-2 text-sm text-[#374151] dark:text-[#E7DCE0]"
                   />
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -537,7 +537,7 @@ export function ExamPreviewModal({
                         onChange={(e) =>
                           updatePart3Question(q.id, { expectedAnswer: e.target.value })
                         }
-                        className="w-full rounded-xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFFBF7] dark:bg-[#161215] px-3 py-1.5 text-xs text-[#374151] dark:text-[#E7DCE0]"
+                        className="w-full rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFFDFB] dark:bg-[#161215] px-3 py-1.5 text-xs text-[#374151] dark:text-[#E7DCE0]"
                       />
                     </div>
                     <div>
@@ -550,7 +550,7 @@ export function ExamPreviewModal({
                         onChange={(e) =>
                           updatePart3Question(q.id, { gradingGuide: e.target.value })
                         }
-                        className="w-full rounded-xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFFBF7] dark:bg-[#161215] px-3 py-1.5 text-xs text-[#374151] dark:text-[#E7DCE0]"
+                        className="w-full rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFFDFB] dark:bg-[#161215] px-3 py-1.5 text-xs text-[#374151] dark:text-[#E7DCE0]"
                       />
                     </div>
                   </div>
@@ -560,7 +560,7 @@ export function ExamPreviewModal({
               <button
                 type="button"
                 onClick={() => addEmptyQuestion('part3')}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-dashed border-[#BE185D]/50 px-4 py-2 text-xs font-semibold text-[#BE185D] dark:text-[#F472B6] hover:bg-[#FFF5F7] dark:hover:bg-[#2A2026] cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-dashed border-[#F28BB2]/60 px-4 py-2 text-xs font-semibold text-[#C94A7B] dark:text-[#F9A8D4] hover:bg-[#FFF7FA] dark:hover:bg-[#2A2026] cursor-pointer"
               >
                 <Plus className="h-4 w-4" />
                 <span>Thêm câu Phần III</span>
@@ -570,7 +570,7 @@ export function ExamPreviewModal({
         </div>
 
         {/* Footer Actions */}
-        <div className="flex items-center justify-between gap-3 border-t border-[#F2DFE4] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] px-5 py-3.5">
+        <div className="flex items-center justify-between gap-3 border-t border-[#F7DCE8] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] px-5 py-3.5">
           <span className="text-xs text-[#6B7280] dark:text-[#B6A3AB]">
             Đề sẽ được lưu vào Ngân hàng đề cá nhân trên trình duyệt.
           </span>
@@ -578,14 +578,14 @@ export function ExamPreviewModal({
             <button
               type="button"
               onClick={onCancel}
-              className="rounded-xl px-4 py-2 text-sm font-semibold text-[#6B7280] hover:bg-[#FFF5F7] dark:hover:bg-[#2A2026] cursor-pointer"
+              className="rounded-xl px-4 py-2 text-sm font-semibold text-[#6B7280] hover:bg-[#FFF7FA] dark:hover:bg-[#2A2026] cursor-pointer"
             >
               Hủy bỏ
             </button>
             <button
               type="button"
               onClick={() => onSave(exam)}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#BE185D] px-5 py-2 text-sm font-semibold text-white hover:bg-[#9D174D] cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#F9B4CD] dark:bg-[#F48FB1] px-5 py-2 text-sm font-semibold text-[#4D162C] dark:text-[#2B0D19] hover:bg-[#F59DBE] cursor-pointer"
             >
               <Check className="h-4 w-4" />
               <span>Lưu vào Ngân hàng đề</span>

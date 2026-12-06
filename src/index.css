@@ -3,15 +3,15 @@
 
 @layer base {
   :root {
-    --bg-canvas: #FFFBF7;
+    --bg-canvas: #FFFDFB;
     --bg-surface: #FFFFFF;
-    --bg-surface-soft: #FFF5F7;
-    --border-hairline: #F2DFE4;
+    --bg-surface-soft: #FFF7FA;
+    --border-hairline: #F7DCE8;
     --text-primary: #374151;
     --text-heading: #1F2937;
     --text-muted: #6B7280;
-    --accent-primary: #BE185D;
-    --accent-soft: #FCE7F3;
+    --accent-primary: #F9B4CD;
+    --accent-soft: #FDEAF2;
   }
 
   .dark {
@@ -22,7 +22,7 @@
     --text-primary: #E7DCE0;
     --text-heading: #FAF4F6;
     --text-muted: #B6A3AB;
-    --accent-primary: #F472B6;
+    --accent-primary: #F9A8D4;
     --accent-soft: #3D1F2E;
   }
 

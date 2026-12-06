@@ -1,13 +1,14 @@
 import mammoth from 'mammoth';
 import * as pdfjsLib from 'pdfjs-dist';
 import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+import { detectAndExtractDocBuffer } from './docExtractor';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
 export interface ExtractedDocument {
   text: string;
   pageCount?: number;
-  fileType: 'docx' | 'pdf' | 'txt';
+  fileType: 'doc' | 'docx' | 'pdf' | 'txt';
 }
 
 export class ScannedPdfError extends Error {
@@ -19,6 +20,24 @@ export class ScannedPdfError extends Error {
 
 export async function extractTextFromFile(file: File): Promise<ExtractedDocument> {
   const lowerName = file.name.toLowerCase();
+
+  if (lowerName.endsWith('.doc')) {
+    const arrayBuffer = await file.arrayBuffer();
+    const detected = detectAndExtractDocBuffer(arrayBuffer);
+
+    if (detected.kind === 'docx_zip') {
+      const result = await mammoth.extractRawText({ arrayBuffer });
+      const text = (result.value || '').trim();
+      if (!text) {
+        throw new Error(
+          'Tệp Word (.doc) không có nội dung văn bản đọc được. Vui lòng kiểm tra lại tệp.'
+        );
+      }
+      return { text, fileType: 'doc' };
+    }
+
+    return { text: detected.text, fileType: 'doc' };
+  }
 
   if (lowerName.endsWith('.docx')) {
     const arrayBuffer = await file.arrayBuffer();
@@ -65,7 +84,7 @@ export async function extractTextFromFile(file: File): Promise<ExtractedDocument
 
     if (meaningfulChars < 40) {
       throw new ScannedPdfError(
-        'Tệp PDF này có vẻ là bản scan dạng ảnh nên trình duyệt chưa thể trích xuất văn bản trực tiếp. Bạn hãy dùng công cụ chuyển PDF sang Word (.docx) hoặc PDF có lớp chữ (OCR), hoặc copy nội dung đề vào mục "Dán văn bản đề" nhé.'
+        'Tệp PDF này có vẻ là bản scan dạng ảnh nên trình duyệt chưa thể trích xuất văn bản trực tiếp. Bạn hãy dùng công cụ chuyển PDF sang Word (.doc/.docx) hoặc PDF có lớp chữ (OCR), hoặc copy nội dung đề vào mục "Dán văn bản đề" nhé.'
       );
     }
 
@@ -80,5 +99,7 @@ export async function extractTextFromFile(file: File): Promise<ExtractedDocument
     return { text, fileType: 'txt' };
   }
 
-  throw new Error('Định dạng tệp chưa hỗ trợ. Vui lòng chọn tệp Word (.docx), PDF (.pdf) hoặc .txt.');
+  throw new Error(
+    'Định dạng tệp chưa hỗ trợ. Vui lòng chọn tệp Word (.doc, .docx), PDF (.pdf) hoặc .txt.'
+  );
 }

@@ -152,14 +152,14 @@ export function ExamRoom({
 
   if (!currentItem) {
     return (
-      <div className="rounded-2xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] p-8 text-center space-y-4">
+      <div className="rounded-2xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] p-8 text-center space-y-4">
         <p className="text-sm text-[#6B7280] dark:text-[#B6A3AB]">
           Đề thi này chưa có câu hỏi nào.
         </p>
         <button
           type="button"
           onClick={onExit}
-          className="rounded-xl bg-[#BE185D] px-4 py-2 text-sm font-semibold text-white cursor-pointer"
+          className="rounded-xl bg-[#F9B4CD] dark:bg-[#F48FB1] px-4 py-2 text-sm font-semibold text-[#4D162C] dark:text-[#2B0D19] cursor-pointer"
         >
           Quay lại Ngân hàng đề
         </button>
@@ -174,15 +174,15 @@ export function ExamRoom({
 
     return (
       <div className="space-y-6">
-        <section className="rounded-2xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] shadow-sm p-6 sm:p-8 space-y-6">
+        <section className="rounded-2xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] shadow-sm p-6 sm:p-8 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold text-[#BE185D] dark:text-[#F472B6]">
+              <p className="text-xs font-semibold text-[#C94A7B] dark:text-[#F9A8D4]">
                 Kết quả chấm điểm tự động · {exam.title}
               </p>
               <h2 className="mt-1 text-2xl sm:text-3xl font-bold text-[#1F2937] dark:text-[#FAF4F6]">
                 Tổng điểm:{' '}
-                <span className="font-mono-tabular text-[#BE185D] dark:text-[#F472B6]">
+                <span className="font-mono-tabular text-[#C94A7B] dark:text-[#F9A8D4]">
                   {breakdown.totalScore} / {breakdown.maxTotalScore}
                 </span>
               </h2>
@@ -192,7 +192,7 @@ export function ExamRoom({
               <button
                 type="button"
                 onClick={onOpenMistakeBank}
-                className="inline-flex items-center gap-2 rounded-xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFF5F7] dark:bg-[#2A2026] px-4 py-2 text-xs font-semibold text-[#BE185D] dark:text-[#F472B6] hover:bg-[#FCE7F3] cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFF7FA] dark:bg-[#2A2026] px-4 py-2 text-xs font-semibold text-[#C94A7B] dark:text-[#F9A8D4] hover:bg-[#FDEAF2] cursor-pointer"
               >
                 <BookOpen className="h-4 w-4" />
                 <span>Xem Sổ tay lỗi sai ({mistakesLogged} câu mới)</span>
@@ -200,7 +200,7 @@ export function ExamRoom({
               <button
                 type="button"
                 onClick={onExit}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#BE185D] px-4 py-2 text-xs font-semibold text-white hover:bg-[#9D174D] cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#F9B4CD] dark:bg-[#F48FB1] px-4 py-2 text-xs font-semibold text-[#4D162C] dark:text-[#2B0D19] hover:bg-[#F59DBE] cursor-pointer"
               >
                 <ArrowLeft className="h-4 w-4" />
                 <span>Về Phòng luyện đề</span>
@@ -208,7 +208,7 @@ export function ExamRoom({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 border-y border-[#F2DFE4] dark:border-[#3C2D35] py-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 border-y border-[#F7DCE8] dark:border-[#3C2D35] py-4">
             <div>
               <div className="text-xs text-[#6B7280] dark:text-[#B6A3AB]">
                 Phần I (Trắc nghiệm 4 lựa chọn)
@@ -247,7 +247,7 @@ export function ExamRoom({
               return (
                 <div
                   key={q.id}
-                  className="rounded-2xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFFBF7] dark:bg-[#161215] p-4 space-y-2"
+                  className="rounded-2xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFFDFB] dark:bg-[#161215] p-4 space-y-2"
                 >
                   <div className="flex items-center justify-between gap-2 text-xs">
                     <span className="font-bold text-[#1F2937] dark:text-[#FAF4F6]">
@@ -280,7 +280,7 @@ export function ExamRoom({
                       {q.correctAnswer}. {q.options[q.correctAnswer]}
                     </strong>
                   </p>
-                  <p className="text-xs leading-relaxed text-[#4B5563] dark:text-[#C5B3BA] pt-1 border-t border-[#F2DFE4] dark:border-[#3C2D35]">
+                  <p className="text-xs leading-relaxed text-[#4B5563] dark:text-[#C5B3BA] pt-1 border-t border-[#F7DCE8] dark:border-[#3C2D35]">
                     {q.explanation}
                   </p>
                 </div>
@@ -297,13 +297,13 @@ export function ExamRoom({
               return (
                 <div
                   key={q.id}
-                  className="rounded-2xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFFBF7] dark:bg-[#161215] p-4 space-y-2.5"
+                  className="rounded-2xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFFDFB] dark:bg-[#161215] p-4 space-y-2.5"
                 >
                   <div className="flex items-center justify-between gap-2 text-xs">
                     <span className="font-bold text-[#1F2937] dark:text-[#FAF4F6]">
                       Phần II · Câu {q.number} · {q.topic}
                     </span>
-                    <span className="font-mono-tabular font-bold text-[#BE185D] dark:text-[#F472B6]">
+                    <span className="font-mono-tabular font-bold text-[#C94A7B] dark:text-[#F9A8D4]">
                       Đúng {correctCount}/4 ý (+{pts}đ)
                     </span>
                   </div>
@@ -319,7 +319,7 @@ export function ExamRoom({
                       return (
                         <div
                           key={st.key}
-                          className="flex flex-wrap items-center justify-between gap-2 text-xs py-1 border-b border-[#F2DFE4]/60 dark:border-[#3C2D35]/60 last:border-none"
+                          className="flex flex-wrap items-center justify-between gap-2 text-xs py-1 border-b border-[#F7DCE8]/60 dark:border-[#3C2D35]/60 last:border-none"
                         >
                           <span className="text-[#374151] dark:text-[#E7DCE0]">
                             <strong>{st.key})</strong> {st.text}
@@ -350,7 +350,7 @@ export function ExamRoom({
               return (
                 <div
                   key={q.id}
-                  className="rounded-2xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFFBF7] dark:bg-[#161215] p-4 space-y-2"
+                  className="rounded-2xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFFDFB] dark:bg-[#161215] p-4 space-y-2"
                 >
                   <div className="flex items-center justify-between gap-2 text-xs">
                     <span className="font-bold text-[#1F2937] dark:text-[#FAF4F6]">
@@ -373,7 +373,7 @@ export function ExamRoom({
                       {q.expectedAnswer}
                     </strong>
                   </p>
-                  <p className="text-xs leading-relaxed text-[#4B5563] dark:text-[#C5B3BA] whitespace-pre-line pt-1 border-t border-[#F2DFE4] dark:border-[#3C2D35]">
+                  <p className="text-xs leading-relaxed text-[#4B5563] dark:text-[#C5B3BA] whitespace-pre-line pt-1 border-t border-[#F7DCE8] dark:border-[#3C2D35]">
                     {q.gradingGuide}
                   </p>
                 </div>
@@ -394,12 +394,12 @@ export function ExamRoom({
   return (
     <div className="space-y-4">
       {/* Top Exam Control Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] px-4 py-3 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] px-4 py-3 shadow-sm">
         <div className="flex items-center gap-3 min-w-0">
           <button
             type="button"
             onClick={onExit}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#F2DFE4] dark:border-[#3C2D35] px-3 py-1.5 text-xs font-semibold text-[#374151] dark:text-[#E7DCE0] hover:bg-[#FFF5F7] dark:hover:bg-[#2A2026] cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] px-3 py-1.5 text-xs font-semibold text-[#374151] dark:text-[#E7DCE0] hover:bg-[#FFF7FA] dark:hover:bg-[#2A2026] cursor-pointer shrink-0"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Thoát</span>
@@ -420,10 +420,10 @@ export function ExamRoom({
             className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 font-mono-tabular text-sm font-bold ${
               secondsRemaining < 600
                 ? 'border-rose-300 bg-rose-50 text-rose-700 dark:border-rose-800 dark:bg-rose-950/40 dark:text-rose-300'
-                : 'border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFF5F7] dark:bg-[#2A2026] text-[#1F2937] dark:text-[#FAF4F6]'
+                : 'border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFF7FA] dark:bg-[#2A2026] text-[#1F2937] dark:text-[#FAF4F6]'
             }`}
           >
-            <Clock className="h-4 w-4 text-[#BE185D] dark:text-[#F472B6]" />
+            <Clock className="h-4 w-4 text-[#C94A7B] dark:text-[#F9A8D4]" />
             <span>{formatSecondsAsClock(secondsRemaining)}</span>
           </div>
 
@@ -431,7 +431,7 @@ export function ExamRoom({
             type="button"
             onClick={onToggleDarkMode}
             aria-label="Chuyển chế độ sáng/tối khi làm đề"
-            className="rounded-xl border border-[#F2DFE4] dark:border-[#3C2D35] p-2 text-[#374151] dark:text-[#E7DCE0] hover:bg-[#FFF5F7] dark:hover:bg-[#2A2026] cursor-pointer"
+            className="rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] p-2 text-[#374151] dark:text-[#E7DCE0] hover:bg-[#FFF7FA] dark:hover:bg-[#2A2026] cursor-pointer"
           >
             {darkMode ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4" />}
           </button>
@@ -439,7 +439,7 @@ export function ExamRoom({
           <button
             type="button"
             onClick={() => setConfirmSubmit(true)}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#BE185D] dark:bg-[#DB2777] px-4 py-2 text-xs font-semibold text-white hover:bg-[#9D174D] cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#F9B4CD] dark:bg-[#F48FB1] px-4 py-2 text-xs font-semibold text-[#4D162C] dark:text-[#2B0D19] hover:bg-[#F59DBE] cursor-pointer"
           >
             <Send className="h-3.5 w-3.5" />
             <span>Nộp bài</span>
@@ -450,7 +450,7 @@ export function ExamRoom({
       {/* Main Split Area + Palette */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Question Workspace (9 cols on desktop) */}
-        <div className="lg:col-span-9 rounded-2xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] shadow-sm p-5 sm:p-6">
+        <div className="lg:col-span-9 rounded-2xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] shadow-sm p-5 sm:p-6">
           <div
             className={`grid gap-6 ${
               hasSplitContext ? 'grid-cols-1 xl:grid-cols-12' : 'grid-cols-1'
@@ -458,8 +458,8 @@ export function ExamRoom({
           >
             {/* Left Split Column: Passage & Experimental Table */}
             {hasSplitContext && (q.part === 'part2' || q.part === 'part3') && (
-              <div className="xl:col-span-6 min-w-0 rounded-2xl bg-[#FFF5F7] dark:bg-[#2A2026] p-4 sm:p-5 space-y-4">
-                <div className="text-xs font-bold text-[#BE185D] dark:text-[#F472B6]">
+              <div className="xl:col-span-6 min-w-0 rounded-2xl bg-[#FFF7FA] dark:bg-[#2A2026] p-4 sm:p-5 space-y-4">
+                <div className="text-xs font-bold text-[#C94A7B] dark:text-[#F9A8D4]">
                   Dữ liệu thí nghiệm / Đoạn dẫn · {q.topic}
                 </div>
                 {q.passage && (
@@ -469,10 +469,10 @@ export function ExamRoom({
                 )}
                 {q.tableData && (
                   <div className="space-y-1.5">
-                    <div className="overflow-x-auto rounded-xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E]">
+                    <div className="overflow-x-auto rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E]">
                       <table className="w-full text-left text-[11px] sm:text-xs">
                         <thead>
-                          <tr className="border-b border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFFBF7] dark:bg-[#161215]">
+                          <tr className="border-b border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFFDFB] dark:bg-[#161215]">
                             {q.tableData.headers.map((h, hIdx) => (
                               <th
                                 key={hIdx}
@@ -485,7 +485,7 @@ export function ExamRoom({
                             ))}
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#F2DFE4] dark:divide-[#3C2D35]">
+                        <tbody className="divide-y divide-[#F7DCE8] dark:divide-[#3C2D35]">
                           {q.tableData.rows.map((row, rIdx) => (
                             <tr key={rIdx}>
                               {row.map((cell, cIdx) => (
@@ -538,15 +538,15 @@ export function ExamRoom({
                         }
                         className={`w-full flex items-start gap-3 rounded-2xl border p-3.5 text-left transition-colors cursor-pointer ${
                           selected
-                            ? 'border-[#BE185D] bg-[#FCE7F3]/70 dark:border-[#F472B6] dark:bg-[#3D1F2E]'
-                            : 'border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFFBF7] dark:bg-[#161215] hover:bg-[#FFF5F7] dark:hover:bg-[#2A2026]'
+                            ? 'border-[#F28BB2] bg-[#FDEAF2]/80 dark:border-[#F9A8D4] dark:bg-[#3D1F2E]'
+                            : 'border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFFDFB] dark:bg-[#161215] hover:bg-[#FFF7FA] dark:hover:bg-[#2A2026]'
                         }`}
                       >
                         <span
                           className={`inline-flex h-7 w-7 items-center justify-center rounded-lg text-xs font-bold shrink-0 ${
                             selected
-                              ? 'bg-[#BE185D] text-white'
-                              : 'bg-white dark:bg-[#211A1E] border border-[#F2DFE4] dark:border-[#3C2D35] text-[#374151] dark:text-[#E7DCE0]'
+                              ? 'bg-[#F9B4CD] dark:bg-[#F48FB1] text-[#4D162C] dark:text-[#2B0D19]'
+                              : 'bg-white dark:bg-[#211A1E] border border-[#F7DCE8] dark:border-[#3C2D35] text-[#374151] dark:text-[#E7DCE0]'
                           }`}
                         >
                           {optKey}
@@ -568,7 +568,7 @@ export function ExamRoom({
                     return (
                       <div
                         key={st.key}
-                        className="rounded-2xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFFBF7] dark:bg-[#161215] p-3.5 space-y-2.5"
+                        className="rounded-2xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFFDFB] dark:bg-[#161215] p-3.5 space-y-2.5"
                       >
                         <p className="text-sm leading-relaxed text-[#374151] dark:text-[#E7DCE0]">
                           <strong className="text-[#1F2937] dark:text-[#FAF4F6]">
@@ -594,7 +594,7 @@ export function ExamRoom({
                             className={`rounded-xl px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                               currentVal === true
                                 ? 'bg-[#059669] text-white'
-                                : 'bg-white dark:bg-[#211A1E] border border-[#F2DFE4] dark:border-[#3C2D35] text-[#374151] dark:text-[#E7DCE0]'
+                                : 'bg-white dark:bg-[#211A1E] border border-[#F7DCE8] dark:border-[#3C2D35] text-[#374151] dark:text-[#E7DCE0]'
                             }`}
                           >
                             Đúng
@@ -616,7 +616,7 @@ export function ExamRoom({
                             className={`rounded-xl px-4 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                               currentVal === false
                                 ? 'bg-[#DC2626] text-white'
-                                : 'bg-white dark:bg-[#211A1E] border border-[#F2DFE4] dark:border-[#3C2D35] text-[#374151] dark:text-[#E7DCE0]'
+                                : 'bg-white dark:bg-[#211A1E] border border-[#F7DCE8] dark:border-[#3C2D35] text-[#374151] dark:text-[#E7DCE0]'
                             }`}
                           >
                             Sai
@@ -648,18 +648,18 @@ export function ExamRoom({
                       }))
                     }
                     placeholder="Ví dụ: 0,05 hoặc giải thích ngắn gọn theo cơ chế sinh học..."
-                    className="w-full rounded-2xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFFBF7] dark:bg-[#161215] p-3.5 text-sm text-[#374151] dark:text-[#E7DCE0] focus:outline-none focus:ring-2 focus:ring-[#BE185D]/40"
+                    className="w-full rounded-2xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFFDFB] dark:bg-[#161215] p-3.5 text-sm text-[#374151] dark:text-[#E7DCE0] focus:outline-none focus:ring-2 focus:ring-[#E87CA6]/40"
                   />
                 </div>
               )}
 
               {/* Prev / Next Navigation */}
-              <div className="flex items-center justify-between pt-4 border-t border-[#F2DFE4] dark:border-[#3C2D35]">
+              <div className="flex items-center justify-between pt-4 border-t border-[#F7DCE8] dark:border-[#3C2D35]">
                 <button
                   type="button"
                   disabled={currentIdx === 0}
                   onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
-                  className="rounded-xl border border-[#F2DFE4] dark:border-[#3C2D35] px-4 py-2 text-xs font-semibold text-[#374151] dark:text-[#E7DCE0] disabled:opacity-40 cursor-pointer"
+                  className="rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] px-4 py-2 text-xs font-semibold text-[#374151] dark:text-[#E7DCE0] disabled:opacity-40 cursor-pointer"
                 >
                   Câu trước
                 </button>
@@ -669,7 +669,7 @@ export function ExamRoom({
                   onClick={() =>
                     setCurrentIdx((i) => Math.min(flatItems.length - 1, i + 1))
                   }
-                  className="rounded-xl bg-[#BE185D] px-4 py-2 text-xs font-semibold text-white disabled:opacity-40 hover:bg-[#9D174D] cursor-pointer"
+                  className="rounded-xl bg-[#F9B4CD] dark:bg-[#F48FB1] px-4 py-2 text-xs font-semibold text-[#4D162C] dark:text-[#2B0D19] disabled:opacity-40 hover:bg-[#F59DBE] dark:hover:bg-[#F9A8D4] cursor-pointer"
                 >
                   Câu tiếp theo
                 </button>
@@ -681,7 +681,7 @@ export function ExamRoom({
         {/* Question Palette Sidebar (3 cols on desktop) */}
         <aside
           aria-label="Bảng điều hướng câu hỏi"
-          className="lg:col-span-3 rounded-2xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] shadow-sm p-4 space-y-4"
+          className="lg:col-span-3 rounded-2xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] shadow-sm p-4 space-y-4"
         >
           <div className="flex items-center justify-between text-xs">
             <span className="font-bold text-[#1F2937] dark:text-[#FAF4F6]">
@@ -704,10 +704,10 @@ export function ExamRoom({
                   aria-label={`Chuyển đến ${item.shortLabel}`}
                   className={`rounded-xl py-2 text-xs font-mono-tabular font-semibold transition-colors cursor-pointer ${
                     isCurrent
-                      ? 'bg-[#BE185D] text-white ring-2 ring-[#BE185D]/30'
+                      ? 'bg-[#F9B4CD] dark:bg-[#F48FB1] text-[#4D162C] dark:text-[#2B0D19] ring-2 ring-[#F28BB2]/40'
                       : answered
-                        ? 'bg-[#FCE7F3] dark:bg-[#3D1F2E] text-[#BE185D] dark:text-[#F472B6]'
-                        : 'bg-[#FFFBF7] dark:bg-[#161215] border border-[#F2DFE4] dark:border-[#3C2D35] text-[#6B7280] dark:text-[#B6A3AB]'
+                        ? 'bg-[#FDEAF2] dark:bg-[#3D1F2E] text-[#C94A7B] dark:text-[#F9A8D4]'
+                        : 'bg-[#FFFDFB] dark:bg-[#161215] border border-[#F7DCE8] dark:border-[#3C2D35] text-[#6B7280] dark:text-[#B6A3AB]'
                   }`}
                 >
                   {item.shortLabel}
@@ -726,7 +726,7 @@ export function ExamRoom({
           aria-labelledby="submit-confirm-title"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
         >
-          <div className="w-full max-w-md rounded-2xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] p-6 shadow-xl space-y-4">
+          <div className="w-full max-w-md rounded-2xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] p-6 shadow-xl space-y-4">
             <h3
               id="submit-confirm-title"
               className="text-lg font-bold text-[#1F2937] dark:text-[#FAF4F6]"
@@ -744,14 +744,14 @@ export function ExamRoom({
               <button
                 type="button"
                 onClick={() => setConfirmSubmit(false)}
-                className="rounded-xl px-4 py-2 text-sm font-semibold text-[#6B7280] hover:bg-[#FFF5F7] dark:hover:bg-[#2A2026] cursor-pointer"
+                className="rounded-xl px-4 py-2 text-sm font-semibold text-[#6B7280] hover:bg-[#FFF7FA] dark:hover:bg-[#2A2026] cursor-pointer"
               >
                 Làm tiếp
               </button>
               <button
                 type="button"
                 onClick={handleFinalizeSubmit}
-                className="rounded-xl bg-[#BE185D] px-5 py-2 text-sm font-semibold text-white hover:bg-[#9D174D] cursor-pointer"
+                className="rounded-xl bg-[#F9B4CD] dark:bg-[#F48FB1] px-5 py-2 text-sm font-semibold text-[#4D162C] dark:text-[#2B0D19] hover:bg-[#F59DBE] cursor-pointer"
               >
                 Nộp bài & Chấm điểm
               </button>

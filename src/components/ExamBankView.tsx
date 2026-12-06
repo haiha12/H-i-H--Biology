@@ -44,11 +44,18 @@ export function ExamBankView({
     setIsParsing(true);
     try {
       const extracted = await extractTextFromFile(file);
-      const baseName = file.name.replace(/\.(docx|pdf|txt)$/i, '');
+      const baseName = file.name.replace(/\.(doc|docx|pdf|txt)$/i, '');
       const parsed = parseRawExamText(extracted.text, {
         title: baseName,
         sourceName: file.name,
-        yearOrTag: extracted.fileType === 'docx' ? 'File Word (.docx)' : 'File PDF',
+        yearOrTag:
+          extracted.fileType === 'doc'
+            ? 'File Word (.doc)'
+            : extracted.fileType === 'docx'
+              ? 'File Word (.docx)'
+              : extracted.fileType === 'pdf'
+                ? 'File PDF'
+                : 'Tệp văn bản (.txt)',
       });
 
       if (
@@ -124,11 +131,11 @@ export function ExamBankView({
   return (
     <div className="space-y-6">
       {/* Upload & Parser Section */}
-      <section className="rounded-2xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] shadow-sm p-5 sm:p-7 space-y-5">
+      <section className="rounded-2xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] shadow-sm p-5 sm:p-7 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-xl font-bold text-[#1F2937] dark:text-[#FAF4F6]">
-              Nạp đề thi Word (.docx) hoặc PDF (.pdf)
+              Nạp đề thi Word (.doc, .docx) hoặc PDF (.pdf)
             </h2>
             <p className="mt-1 text-xs sm:text-sm text-[#6B7280] dark:text-[#B6A3AB]">
               Tự động trích xuất trực tiếp trên trình duyệt theo cấu trúc 3 phần GDPT 2018 (Phần I trắc nghiệm, Phần II Đúng/Sai, Phần III trả lời ngắn).
@@ -138,7 +145,7 @@ export function ExamBankView({
           <button
             type="button"
             onClick={() => setShowPasteBox((prev) => !prev)}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFF5F7] dark:bg-[#2A2026] px-4 py-2 text-xs font-semibold text-[#BE185D] dark:text-[#F472B6] hover:bg-[#FCE7F3] dark:hover:bg-[#3D1F2E] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFF7FA] dark:bg-[#2A2026] px-4 py-2 text-xs font-semibold text-[#C94A7B] dark:text-[#F9A8D4] hover:bg-[#FDEAF2] dark:hover:bg-[#3D1F2E] transition-colors cursor-pointer"
           >
             <ClipboardPaste className="h-4 w-4" />
             <span>Dán văn bản đề</span>
@@ -155,22 +162,22 @@ export function ExamBankView({
           onDrop={handleDrop}
           className={`rounded-2xl border-2 border-dashed p-6 sm:p-8 text-center transition-colors ${
             isDragging
-              ? 'border-[#BE185D] bg-[#FCE7F3]/50 dark:bg-[#3D1F2E]/50'
-              : 'border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFFBF7] dark:bg-[#161215]'
+              ? 'border-[#F28BB2] bg-[#FDEAF2]/50 dark:bg-[#3D1F2E]/50'
+              : 'border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFFDFB] dark:bg-[#161215]'
           }`}
         >
           <input
             ref={fileInputRef}
             type="file"
-            accept=".docx,.pdf,.txt"
+            accept=".doc,.docx,.pdf,.txt"
             onChange={handleFileChange}
             className="hidden"
           />
-          <UploadCloud className="mx-auto h-9 w-9 text-[#BE185D] dark:text-[#F472B6]" />
+          <UploadCloud className="mx-auto h-9 w-9 text-[#C94A7B] dark:text-[#F9A8D4]" />
           <p className="mt-3 text-sm font-semibold text-[#1F2937] dark:text-[#FAF4F6]">
             {isParsing
               ? 'Đang trích xuất nội dung và tách câu hỏi...'
-              : 'Kéo thả tệp đề thi (.docx hoặc .pdf) vào đây'}
+              : 'Kéo thả tệp đề thi (.doc, .docx hoặc .pdf) vào đây'}
           </p>
           <p className="mt-1 text-xs text-[#6B7280] dark:text-[#B6A3AB]">
             Xử lý 100% trên máy của bạn · Hỗ trợ từ khóa “Phần I”, “Phần II”, “Phần III”, “Câu 1.”, “A/B/C/D”, “a) b) c) d)”
@@ -179,7 +186,7 @@ export function ExamBankView({
             type="button"
             disabled={isParsing}
             onClick={() => fileInputRef.current?.click()}
-            className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#BE185D] dark:bg-[#DB2777] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#9D174D] disabled:opacity-60 cursor-pointer"
+            className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#F9B4CD] dark:bg-[#F48FB1] px-5 py-2.5 text-xs font-semibold text-[#4D162C] dark:text-[#2B0D19] hover:bg-[#F59DBE] disabled:opacity-60 cursor-pointer"
           >
             <FileText className="h-4 w-4" />
             <span>Chọn tệp từ máy tính</span>
@@ -199,7 +206,7 @@ export function ExamBankView({
         {showPasteBox && (
           <form
             onSubmit={handleParsePasted}
-            className="rounded-2xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFF5F7] dark:bg-[#2A2026] p-4 sm:p-5 space-y-3"
+            className="rounded-2xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFF7FA] dark:bg-[#2A2026] p-4 sm:p-5 space-y-3"
           >
             <div className="flex items-center justify-between gap-2">
               <label htmlFor="paste-exam-title" className="text-xs font-bold text-[#1F2937] dark:text-[#FAF4F6]">
@@ -212,7 +219,7 @@ export function ExamBankView({
                     `PHẦN I\nCâu 1. Đơn phân cấu tạo nên phân tử DNA là:\nA. Axit amin\nB. Nuclêôtit\nC. Glucôzơ\nD. Axit béo\nĐáp án: B\n\nPHẦN II\nCâu 1. Một thí nghiệm nghiên cứu tốc độ thoát hơi nước qua lá.\na) Thoát hơi nước qua khí khổng có thể điều chỉnh được. (Đúng)\nb) Thoát hơi nước qua cutin chiếm tỉ lệ chủ yếu ở cây trưởng thành. (Sai)\nc) Khi cây thiếu nước, ABA kích thích đóng khí khổng. (Đúng)\nd) Nhiệt độ quá cao kéo dài làm khí khổng mở rộng tối đa. (Sai)\n\nPHẦN III\nCâu 1. Một gen có 3000 nuclêôtit, chiều dài của gen theo đơn vị nm là bao nhiêu?\nĐáp án: 510`
                   )
                 }
-                className="text-xs font-semibold text-[#BE185D] dark:text-[#F472B6] hover:underline cursor-pointer"
+                className="text-xs font-semibold text-[#C94A7B] dark:text-[#F9A8D4] hover:underline cursor-pointer"
               >
                 Điền mẫu thử nhanh
               </button>
@@ -223,14 +230,14 @@ export function ExamBankView({
               value={pasteTitle}
               onChange={(e) => setPasteTitle(e.target.value)}
               placeholder="Tên đề thi (ví dụ: Đề thi thử Sở GD Phú Thọ lần 2)"
-              className="w-full rounded-xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] px-3 py-2 text-sm text-[#374151] dark:text-[#E7DCE0]"
+              className="w-full rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] px-3 py-2 text-sm text-[#374151] dark:text-[#E7DCE0]"
             />
             <textarea
               rows={6}
               value={pasteText}
               onChange={(e) => setPasteText(e.target.value)}
               placeholder="Dán toàn bộ nội dung đề có Phần I, Phần II, Phần III vào đây..."
-              className="w-full rounded-xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] px-3 py-2 text-xs font-mono text-[#374151] dark:text-[#E7DCE0]"
+              className="w-full rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] px-3 py-2 text-xs font-mono text-[#374151] dark:text-[#E7DCE0]"
             />
             <div className="flex justify-end gap-2">
               <button
@@ -242,7 +249,7 @@ export function ExamBankView({
               </button>
               <button
                 type="submit"
-                className="rounded-xl bg-[#BE185D] px-4 py-2 text-xs font-semibold text-white hover:bg-[#9D174D] cursor-pointer"
+                className="rounded-xl bg-[#F9B4CD] dark:bg-[#F48FB1] px-4 py-2 text-xs font-semibold text-[#4D162C] dark:text-[#2B0D19] hover:bg-[#F59DBE] cursor-pointer"
               >
                 Phân tích & Xem trước
               </button>
@@ -271,7 +278,7 @@ export function ExamBankView({
             return (
               <article
                 key={exam.id}
-                className="rounded-2xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] shadow-sm p-5 flex flex-col justify-between gap-4"
+                className="rounded-2xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] shadow-sm p-5 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-2">
                   <p className="text-xs font-medium text-[#6B7280] dark:text-[#B6A3AB]">
@@ -290,12 +297,12 @@ export function ExamBankView({
                   )}
                 </div>
 
-                <div className="pt-3 border-t border-[#F2DFE4] dark:border-[#3C2D35] flex flex-wrap items-center justify-between gap-2">
+                <div className="pt-3 border-t border-[#F7DCE8] dark:border-[#3C2D35] flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => setPreviewExam(exam)}
-                      className="rounded-xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-[#FFF5F7] dark:bg-[#2A2026] px-3 py-2 text-xs font-semibold text-[#374151] dark:text-[#E7DCE0] hover:bg-[#FCE7F3] dark:hover:bg-[#3D1F2E] cursor-pointer"
+                      className="rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFF7FA] dark:bg-[#2A2026] px-3 py-2 text-xs font-semibold text-[#374151] dark:text-[#E7DCE0] hover:bg-[#FDEAF2] dark:hover:bg-[#3D1F2E] cursor-pointer"
                     >
                       Chỉnh sửa đề
                     </button>
@@ -304,7 +311,7 @@ export function ExamBankView({
                         type="button"
                         onClick={() => onDeleteExam(exam.id)}
                         aria-label={`Xóa đề ${exam.title}`}
-                        className="rounded-xl p-2 text-[#9CA3AF] hover:text-[#DC2626] hover:bg-[#FFF5F7] dark:hover:bg-[#2A2026] cursor-pointer"
+                        className="rounded-xl p-2 text-[#9CA3AF] hover:text-[#DC2626] hover:bg-[#FFF7FA] dark:hover:bg-[#2A2026] cursor-pointer"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -314,7 +321,7 @@ export function ExamBankView({
                   <button
                     type="button"
                     onClick={() => onStartExam(exam)}
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#BE185D] dark:bg-[#DB2777] px-4 py-2 text-xs font-semibold text-white hover:bg-[#9D174D] cursor-pointer"
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#F9B4CD] dark:bg-[#F48FB1] px-4 py-2 text-xs font-semibold text-[#4D162C] dark:text-[#2B0D19] hover:bg-[#F59DBE] cursor-pointer"
                   >
                     <Play className="h-3.5 w-3.5" />
                     <span>Vào phòng thi</span>
@@ -328,14 +335,14 @@ export function ExamBankView({
 
       {/* Attempt History */}
       {attempts.length > 0 && (
-        <section className="rounded-2xl border border-[#F2DFE4] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] shadow-sm p-5 sm:p-6 space-y-3">
+        <section className="rounded-2xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E] shadow-sm p-5 sm:p-6 space-y-3">
           <h3 className="text-base font-bold text-[#1F2937] dark:text-[#FAF4F6]">
             Lịch sử làm bài thi thử
           </h3>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-[#F2DFE4] dark:border-[#3C2D35] text-[#6B7280] dark:text-[#B6A3AB]">
+                <tr className="border-b border-[#F7DCE8] dark:border-[#3C2D35] text-[#6B7280] dark:text-[#B6A3AB]">
                   <th className="py-2.5 pr-4 font-semibold">Đề thi</th>
                   <th className="py-2.5 px-3 font-semibold text-right">Phần I</th>
                   <th className="py-2.5 px-3 font-semibold text-right">Phần II</th>
@@ -344,7 +351,7 @@ export function ExamBankView({
                   <th className="py-2.5 pl-3 font-semibold text-right">Thời gian</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F2DFE4] dark:divide-[#3C2D35]">
+              <tbody className="divide-y divide-[#F7DCE8] dark:divide-[#3C2D35]">
                 {attempts.map((att) => (
                   <tr key={att.id}>
                     <td className="py-2.5 pr-4 font-medium text-[#1F2937] dark:text-[#FAF4F6]">
@@ -359,7 +366,7 @@ export function ExamBankView({
                     <td className="py-2.5 px-3 text-right font-mono-tabular">
                       {att.breakdown.part3Score}đ
                     </td>
-                    <td className="py-2.5 px-3 text-right font-mono-tabular font-bold text-[#BE185D] dark:text-[#F472B6]">
+                    <td className="py-2.5 px-3 text-right font-mono-tabular font-bold text-[#C94A7B] dark:text-[#F9A8D4]">
                       {att.breakdown.totalScore}/{att.breakdown.maxTotalScore}
                     </td>
                     <td className="py-2.5 pl-3 text-right font-mono-tabular text-[#6B7280] dark:text-[#B6A3AB]">
