@@ -162,7 +162,7 @@ export function validateBackupPayload(rawJson: string): {
     if (!parsed.settings || !Array.isArray(parsed.roadmap) || !Array.isArray(parsed.exams)) {
       return {
         ok: false,
-        error: 'Tệp sao lưu thiếu cấu trúc lộ trình hoặc ngân hàng đề của BioSprint 30.',
+        error: 'Tệp sao lưu thiếu cấu trúc lộ trình hoặc ngân hàng đề của BioBee.',
       };
     }
     return { ok: true, data: parsed as AppDataState };
