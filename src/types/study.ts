@@ -45,6 +45,21 @@ export interface PomodoroState {
   dailyLog: Record<string, number>; // YYYY-MM-DD -> total focus minutes
 }
 
+export interface QuestionTableData {
+  headers: string[];
+  rows: string[][];
+}
+
+export interface ExtractedFileImage {
+  id: string;
+  dataUrl: string;
+  label: string;
+  sourceFileName?: string;
+  suggestedPart?: ExamPartType;
+  suggestedQuestionNumber?: number;
+  docOrder: number;
+}
+
 export interface Part1Question {
   id: string;
   part: 'part1';
@@ -52,6 +67,8 @@ export interface Part1Question {
   topic: string;
   prompt: string;
   passage?: string;
+  tableData?: QuestionTableData;
+  images?: string[];
   options: {
     A: string;
     B: string;
@@ -75,10 +92,8 @@ export interface Part2Question {
   topic: string;
   prompt: string;
   passage?: string;
-  tableData?: {
-    headers: string[];
-    rows: string[][];
-  };
+  tableData?: QuestionTableData;
+  images?: string[];
   statements: Part2Statement[];
   explanation: string;
 }
@@ -90,10 +105,8 @@ export interface Part3Question {
   topic: string;
   prompt: string;
   passage?: string;
-  tableData?: {
-    headers: string[];
-    rows: string[][];
-  };
+  tableData?: QuestionTableData;
+  images?: string[];
   expectedAnswer: string;
   gradingGuide: string;
   maxPoints: number;
@@ -153,6 +166,8 @@ export interface MistakeItem {
   topic: string;
   prompt: string;
   passage?: string;
+  tableData?: QuestionTableData;
+  images?: string[];
   userAnswerSummary: string;
   correctAnswerSummary: string;
   explanation: string;

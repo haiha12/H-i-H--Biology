@@ -7,7 +7,7 @@ import {
   UploadCloud,
 } from 'lucide-react';
 import { useRef, useState } from 'react';
-import type { Exam, ExamAttempt } from '../types/study';
+import type { Exam, ExamAttempt, ExtractedFileImage } from '../types/study';
 import { parseRawExamText } from '../utils/examParser';
 import { extractTextFromFile, ScannedPdfError } from '../utils/fileExtractor';
 import { formatSecondsAsClock } from '../utils/roadmapUtils';
@@ -33,6 +33,7 @@ export function ExamBankView({
   const [isParsing, setIsParsing] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [previewExam, setPreviewExam] = useState<Exam | null>(null);
+  const [previewImages, setPreviewImages] = useState<ExtractedFileImage[]>([]);
 
   // Paste Raw Text Modal
   const [showPasteBox, setShowPasteBox] = useState(false);
@@ -56,6 +57,7 @@ export function ExamBankView({
               : extracted.fileType === 'pdf'
                 ? 'File PDF'
                 : 'Tệp văn bản (.txt)',
+        extractedImages: extracted.extractedImages,
       });
 
       if (
@@ -69,6 +71,7 @@ export function ExamBankView({
         return;
       }
 
+      setPreviewImages(extracted.extractedImages);
       setPreviewExam(parsed);
     } catch (err) {
       if (err instanceof ScannedPdfError) {
@@ -125,6 +128,7 @@ export function ExamBankView({
     setShowPasteBox(false);
     setPasteText('');
     setPasteTitle('');
+    setPreviewImages([]);
     setPreviewExam(parsed);
   };
 
@@ -273,6 +277,14 @@ export function ExamBankView({
           {exams.map((exam) => {
             const totalQuestions =
               exam.part1.length + exam.part2.length + exam.part3.length;
+            const totalImages =
+              exam.part1.reduce((sum, q) => sum + (q.images?.length || 0), 0) +
+              exam.part2.reduce((sum, q) => sum + (q.images?.length || 0), 0) +
+              exam.part3.reduce((sum, q) => sum + (q.images?.length || 0), 0);
+            const totalTables =
+              exam.part1.filter((q) => Boolean(q.tableData)).length +
+              exam.part2.filter((q) => Boolean(q.tableData)).length +
+              exam.part3.filter((q) => Boolean(q.tableData)).length;
             const latestAttempt = attempts.find((a) => a.examId === exam.id);
 
             return (
@@ -283,6 +295,8 @@ export function ExamBankView({
                 <div className="space-y-2">
                   <p className="text-xs font-medium text-[#6B7280] dark:text-[#B6A3AB]">
                     {exam.yearOrTag} · {exam.durationMinutes} phút · {totalQuestions} câu
+                    {totalImages > 0 ? ` · ${totalImages} ảnh` : ''}
+                    {totalTables > 0 ? ` · ${totalTables} bảng` : ''}
                   </p>
                   <h4 className="text-base font-bold leading-snug text-[#1F2937] dark:text-[#FAF4F6]">
                     {exam.title}
@@ -301,7 +315,10 @@ export function ExamBankView({
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
-                      onClick={() => setPreviewExam(exam)}
+                      onClick={() => {
+                        setPreviewImages([]);
+                        setPreviewExam(exam);
+                      }}
                       className="rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFF7FA] dark:bg-[#2A2026] px-3 py-2 text-xs font-semibold text-[#374151] dark:text-[#E7DCE0] hover:bg-[#FDEAF2] dark:hover:bg-[#3D1F2E] cursor-pointer"
                     >
                       Chỉnh sửa đề
@@ -383,10 +400,15 @@ export function ExamBankView({
       {previewExam && (
         <ExamPreviewModal
           initialExam={previewExam}
-          onCancel={() => setPreviewExam(null)}
+          initialExtractedImages={previewImages}
+          onCancel={() => {
+            setPreviewExam(null);
+            setPreviewImages([]);
+          }}
           onSave={(saved) => {
             onSaveExam(saved);
             setPreviewExam(null);
+            setPreviewImages([]);
           }}
         />
       )}

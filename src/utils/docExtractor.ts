@@ -1,3 +1,10 @@
+import type { ExtractedFileImage } from '../types/study';
+import {
+  extractEmbeddedImagesFromBinary,
+  extractImagesFromRtf,
+  extractStructuredContentFromHtml,
+} from './mediaExtractor';
+
 export class EncryptedDocError extends Error {
   constructor(message: string) {
     super(message);
@@ -580,6 +587,64 @@ export function detectAndExtractDocBuffer(
       throw new Error('Tệp Word (.doc / HTML) không có nội dung văn bản.');
     }
     return { kind: 'text', text: extracted };
+  }
+
+  throw new Error(
+    'Tệp .doc này không đúng định dạng Word 97–2003, RTF hoặc HTML. Bạn hãy mở bằng Word và lưu lại dưới dạng .docx rồi tải lên nhé.'
+  );
+}
+
+export function detectAndExtractDocRichBuffer(
+  buffer: ArrayBuffer,
+  sourceFileName?: string
+):
+  | { kind: 'docx_zip' }
+  | { kind: 'rich'; text: string; extractedImages: ExtractedFileImage[] } {
+  if (isZipBuffer(buffer)) {
+    return { kind: 'docx_zip' };
+  }
+
+  if (isOle2Buffer(buffer)) {
+    const text = extractTextFromOle2Doc(buffer);
+    const extractedImages = extractEmbeddedImagesFromBinary(
+      new Uint8Array(buffer),
+      sourceFileName
+    );
+    return { kind: 'rich', text, extractedImages };
+  }
+
+  const headText = new TextDecoder('utf-8', { fatal: false })
+    .decode(new Uint8Array(buffer, 0, Math.min(1024, buffer.byteLength)))
+    .trimStart();
+
+  if (headText.startsWith('{\\rtf')) {
+    const fullText = new TextDecoder('latin1').decode(new Uint8Array(buffer));
+    const extracted = extractTextFromRtf(fullText);
+    if (!extracted) {
+      throw new Error('Tệp Word (.doc / RTF) không có nội dung văn bản.');
+    }
+    const extractedImages = extractImagesFromRtf(fullText, sourceFileName);
+    return { kind: 'rich', text: extracted, extractedImages };
+  }
+
+  if (
+    /<html/i.test(headText) ||
+    /<!doctype\s+html/i.test(headText) ||
+    /xmlns:w=/i.test(headText) ||
+    /MIME-Version:/i.test(headText)
+  ) {
+    const fullHtml = new TextDecoder('utf-8', { fatal: false }).decode(
+      new Uint8Array(buffer)
+    );
+    const structured = extractStructuredContentFromHtml(fullHtml, sourceFileName);
+    if (!structured.text) {
+      throw new Error('Tệp Word (.doc / HTML) không có nội dung văn bản.');
+    }
+    return {
+      kind: 'rich',
+      text: structured.text,
+      extractedImages: structured.extractedImages,
+    };
   }
 
   throw new Error(

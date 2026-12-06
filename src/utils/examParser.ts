@@ -3,6 +3,7 @@ import type {
   ExamAttempt,
   ExamPartType,
   ExamScoreBreakdown,
+  ExtractedFileImage,
   MistakeItem,
   Part1Question,
   Part2Question,
@@ -10,6 +11,7 @@ import type {
   Part3Question,
   UserExamAnswers,
 } from '../types/study';
+import { extractInlineMediaFromText } from './mediaExtractor';
 
 export const BIOLOGY_TOPICS = [
   'Cơ chế di truyền & Biến dị',
@@ -126,9 +128,14 @@ function splitQuestionChunks(sectionText: string): Array<{ number: number; body:
   return chunks;
 }
 
-function parsePart1Chunk(qNum: number, body: string, idx: number): Part1Question {
-  // Look for optional Đáp án / Giải thích trailing block
-  let workingBody = body;
+function parsePart1Chunk(
+  qNum: number,
+  body: string,
+  idx: number,
+  imageMap?: Map<string, string>
+): Part1Question {
+  const media = extractInlineMediaFromText(body, imageMap);
+  let workingBody = media.cleanText;
   let correctAnswer: 'A' | 'B' | 'C' | 'D' = 'A';
   let explanation = '';
 
@@ -182,14 +189,22 @@ function parsePart1Chunk(qNum: number, body: string, idx: number): Part1Question
     number: qNum,
     topic: inferTopicFromText(workingBody),
     prompt: prompt || workingBody,
+    tableData: media.tables[0],
+    images: media.images.length > 0 ? media.images : undefined,
     options: optionsMap,
     correctAnswer,
     explanation: explanation || 'Chưa có lời giải chi tiết. Hãy kiểm tra lại kiến thức chuyên đề.',
   };
 }
 
-function parsePart2Chunk(qNum: number, body: string, idx: number): Part2Question {
-  let workingBody = body;
+function parsePart2Chunk(
+  qNum: number,
+  body: string,
+  idx: number,
+  imageMap?: Map<string, string>
+): Part2Question {
+  const media = extractInlineMediaFromText(body, imageMap);
+  let workingBody = media.cleanText;
   let explanation = '';
 
   const explainMatch = workingBody.match(/\n\s*(?:Hướng dẫn|Giải thích|Lời giải)\s*[:.]\s*([\s\S]+)$/i);
@@ -259,13 +274,21 @@ function parsePart2Chunk(qNum: number, body: string, idx: number): Part2Question
     topic: inferTopicFromText(workingBody),
     prompt,
     passage,
+    tableData: media.tables[0],
+    images: media.images.length > 0 ? media.images : undefined,
     statements,
     explanation: explanation || 'Đối chiếu số liệu thí nghiệm và cơ chế sinh học liên quan cho từng nhận định a, b, c, d.',
   };
 }
 
-function parsePart3Chunk(qNum: number, body: string, idx: number): Part3Question {
-  let workingBody = body;
+function parsePart3Chunk(
+  qNum: number,
+  body: string,
+  idx: number,
+  imageMap?: Map<string, string>
+): Part3Question {
+  const media = extractInlineMediaFromText(body, imageMap);
+  let workingBody = media.cleanText;
   let expectedAnswer = '';
   let gradingGuide = '';
 
@@ -287,6 +310,8 @@ function parsePart3Chunk(qNum: number, body: string, idx: number): Part3Question
     number: qNum,
     topic: inferTopicFromText(workingBody),
     prompt: workingBody,
+    tableData: media.tables[0],
+    images: media.images.length > 0 ? media.images : undefined,
     expectedAnswer: expectedAnswer || 'Tự đối chiếu theo hướng dẫn chấm',
     gradingGuide: gradingGuide || 'Chưa có hướng dẫn chấm chi tiết.',
     maxPoints: 1.0,
@@ -295,17 +320,29 @@ function parsePart3Chunk(qNum: number, body: string, idx: number): Part3Question
 
 export function parseRawExamText(
   rawText: string,
-  meta?: { title?: string; sourceName?: string; yearOrTag?: string }
+  meta?: {
+    title?: string;
+    sourceName?: string;
+    yearOrTag?: string;
+    extractedImages?: ExtractedFileImage[];
+  }
 ): Exam {
+  const imageMap = new Map<string, string>();
+  if (meta?.extractedImages) {
+    for (const img of meta.extractedImages) {
+      imageMap.set(img.id, img.dataUrl);
+    }
+  }
+
   const { part1Text, part2Text, part3Text } = splitExamSections(rawText);
 
   const p1Chunks = splitQuestionChunks(part1Text);
   const p2Chunks = splitQuestionChunks(part2Text);
   const p3Chunks = splitQuestionChunks(part3Text);
 
-  const part1 = p1Chunks.map((c, idx) => parsePart1Chunk(c.number, c.body, idx));
-  const part2 = p2Chunks.map((c, idx) => parsePart2Chunk(c.number, c.body, idx));
-  const part3 = p3Chunks.map((c, idx) => parsePart3Chunk(c.number, c.body, idx));
+  const part1 = p1Chunks.map((c, idx) => parsePart1Chunk(c.number, c.body, idx, imageMap));
+  const part2 = p2Chunks.map((c, idx) => parsePart2Chunk(c.number, c.body, idx, imageMap));
+  const part3 = p3Chunks.map((c, idx) => parsePart3Chunk(c.number, c.body, idx, imageMap));
 
   return {
     id: `exam_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
@@ -452,6 +489,8 @@ export function scoreExam(
         topic: q.topic,
         prompt: q.prompt,
         passage: q.passage,
+        tableData: q.tableData,
+        images: q.images,
         userAnswerSummary: selected ? `Chọn ${selected}: ${q.options[selected]}` : 'Chưa trả lời',
         correctAnswerSummary: `Đáp án ${q.correctAnswer}: ${q.options[q.correctAnswer]}`,
         explanation: q.explanation,
@@ -498,6 +537,8 @@ export function scoreExam(
         topic: q.topic,
         prompt: q.prompt,
         passage: q.passage,
+        tableData: q.tableData,
+        images: q.images,
         userAnswerSummary: `Đúng ${qCorrectCount}/4 ý · ${wrongDetails.join('; ')}`,
         correctAnswerSummary: correctDetails.join(' | '),
         explanation: q.explanation,
@@ -535,6 +576,8 @@ export function scoreExam(
         topic: q.topic,
         prompt: q.prompt,
         passage: q.passage,
+        tableData: q.tableData,
+        images: q.images,
         userAnswerSummary: userText.trim() ? userText.trim() : 'Chưa nhập câu trả lời',
         correctAnswerSummary: q.expectedAnswer,
         explanation: q.gradingGuide,

@@ -3,6 +3,7 @@ import { useState } from 'react';
 import type {
   Exam,
   ExamPartType,
+  ExtractedFileImage,
   Part1Question,
   Part2Question,
   Part3Question,
@@ -12,19 +13,26 @@ import {
   applyPart2QuickKey,
   BIOLOGY_TOPICS,
 } from '../utils/examParser';
+import { AutoImageImportBox } from './AutoImageImportBox';
+import { QuestionMediaEditor } from './QuestionMediaEditor';
 
 interface ExamPreviewModalProps {
   initialExam: Exam;
+  initialExtractedImages?: ExtractedFileImage[];
   onCancel: () => void;
   onSave: (exam: Exam) => void;
 }
 
 export function ExamPreviewModal({
   initialExam,
+  initialExtractedImages = [],
   onCancel,
   onSave,
 }: ExamPreviewModalProps) {
   const [exam, setExam] = useState<Exam>(initialExam);
+  const [extractedImages, setExtractedImages] = useState<ExtractedFileImage[]>(
+    initialExtractedImages
+  );
   const [activePart, setActivePart] = useState<ExamPartType>('part1');
   const [quickKeyP1, setQuickKeyP1] = useState('');
   const [quickKeyP2, setQuickKeyP2] = useState('');
@@ -283,6 +291,16 @@ export function ExamPreviewModal({
 
         {/* Scrollable Question Editor Body */}
         <div className="flex-1 overflow-y-auto p-5 space-y-4">
+          <AutoImageImportBox
+            exam={exam}
+            extractedImages={extractedImages}
+            onChangeExtractedImages={setExtractedImages}
+            onApplyExamUpdate={(updated, feedback) => {
+              setExam(updated);
+              setQuickFeedback(feedback);
+            }}
+          />
+
           {activePart === 'part1' && (
             <>
               {exam.part1.map((q) => (
@@ -360,6 +378,20 @@ export function ExamPreviewModal({
                       </div>
                     ))}
                   </div>
+
+                  <QuestionMediaEditor
+                    questionLabel={`Phần I · Câu ${q.number}`}
+                    images={q.images}
+                    tableData={q.tableData}
+                    onChangeImages={(nextImages) =>
+                      updatePart1Question(q.id, {
+                        images: nextImages.length > 0 ? nextImages : undefined,
+                      })
+                    }
+                    onChangeTable={(nextTable) =>
+                      updatePart1Question(q.id, { tableData: nextTable })
+                    }
+                  />
                 </div>
               ))}
 
@@ -465,6 +497,20 @@ export function ExamPreviewModal({
                       </div>
                     ))}
                   </div>
+
+                  <QuestionMediaEditor
+                    questionLabel={`Phần II · Câu ${q.number}`}
+                    images={q.images}
+                    tableData={q.tableData}
+                    onChangeImages={(nextImages) =>
+                      updatePart2Question(q.id, {
+                        images: nextImages.length > 0 ? nextImages : undefined,
+                      })
+                    }
+                    onChangeTable={(nextTable) =>
+                      updatePart2Question(q.id, { tableData: nextTable })
+                    }
+                  />
                 </div>
               ))}
 
@@ -554,6 +600,20 @@ export function ExamPreviewModal({
                       />
                     </div>
                   </div>
+
+                  <QuestionMediaEditor
+                    questionLabel={`Phần III · Câu ${q.number}`}
+                    images={q.images}
+                    tableData={q.tableData}
+                    onChangeImages={(nextImages) =>
+                      updatePart3Question(q.id, {
+                        images: nextImages.length > 0 ? nextImages : undefined,
+                      })
+                    }
+                    onChangeTable={(nextTable) =>
+                      updatePart3Question(q.id, { tableData: nextTable })
+                    }
+                  />
                 </div>
               ))}
 

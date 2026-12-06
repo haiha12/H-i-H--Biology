@@ -23,6 +23,7 @@ import {
   isPart3AutoCorrect,
 } from '../utils/examParser';
 import { formatSecondsAsClock } from '../utils/roadmapUtils';
+import { QuestionMediaView } from './QuestionMediaView';
 
 interface ExamRoomProps {
   exam: Exam;
@@ -274,6 +275,7 @@ export function ExamRoom({
                     </span>
                   </div>
                   <p className="text-sm text-[#374151] dark:text-[#E7DCE0]">{q.prompt}</p>
+                  <QuestionMediaView tableData={q.tableData} images={q.images} compact />
                   <p className="text-xs text-[#6B7280] dark:text-[#B6A3AB]">
                     Bạn chọn: <strong>{userChoice || 'Bỏ trống'}</strong> · Đáp án đúng:{' '}
                     <strong className="text-[#059669] dark:text-emerald-400">
@@ -312,6 +314,7 @@ export function ExamRoom({
                       {q.passage}
                     </p>
                   )}
+                  <QuestionMediaView tableData={q.tableData} images={q.images} compact />
                   <div className="space-y-1.5">
                     {q.statements.map((st) => {
                       const userVal = userMap[st.key];
@@ -367,6 +370,7 @@ export function ExamRoom({
                     </span>
                   </div>
                   <p className="text-sm text-[#374151] dark:text-[#E7DCE0]">{q.prompt}</p>
+                  <QuestionMediaView tableData={q.tableData} images={q.images} compact />
                   <p className="text-xs text-[#6B7280] dark:text-[#B6A3AB]">
                     Bài làm của bạn: <strong>{userText || 'Chưa nhập'}</strong> · Đáp án chuẩn:{' '}
                     <strong className="text-[#059669] dark:text-emerald-400">
@@ -389,7 +393,7 @@ export function ExamRoom({
   const q = currentItem.question;
   const hasSplitContext =
     (q.part === 'part2' || q.part === 'part3') &&
-    Boolean(q.passage || q.tableData);
+    Boolean(q.passage || q.tableData || (q.images && q.images.length > 0));
 
   return (
     <div className="space-y-4">
@@ -467,46 +471,7 @@ export function ExamRoom({
                     {q.passage}
                   </p>
                 )}
-                {q.tableData && (
-                  <div className="space-y-1.5">
-                    <div className="overflow-x-auto rounded-xl border border-[#F7DCE8] dark:border-[#3C2D35] bg-white dark:bg-[#211A1E]">
-                      <table className="w-full text-left text-[11px] sm:text-xs">
-                        <thead>
-                          <tr className="border-b border-[#F7DCE8] dark:border-[#3C2D35] bg-[#FFFDFB] dark:bg-[#161215]">
-                            {q.tableData.headers.map((h, hIdx) => (
-                              <th
-                                key={hIdx}
-                                className={`px-1.5 py-2 font-semibold text-[#1F2937] dark:text-[#FAF4F6] ${
-                                  hIdx === 0 ? '' : 'whitespace-nowrap text-right'
-                                }`}
-                              >
-                                {h}
-                              </th>
-                            ))}
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-[#F7DCE8] dark:divide-[#3C2D35]">
-                          {q.tableData.rows.map((row, rIdx) => (
-                            <tr key={rIdx}>
-                              {row.map((cell, cIdx) => (
-                                <td
-                                  key={cIdx}
-                                  className={`px-1.5 py-2 ${
-                                    cIdx === 0
-                                      ? 'font-semibold text-[#1F2937] dark:text-[#FAF4F6]'
-                                      : 'font-mono-tabular text-[#374151] dark:text-[#E7DCE0] whitespace-nowrap text-right'
-                                  }`}
-                                >
-                                  {cell}
-                                </td>
-                              ))}
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                )}
+                <QuestionMediaView tableData={q.tableData} images={q.images} />
               </div>
             )}
 
@@ -519,6 +484,9 @@ export function ExamRoom({
                 <h3 className="text-base sm:text-lg font-bold leading-relaxed text-[#1F2937] dark:text-[#FAF4F6]">
                   {q.prompt}
                 </h3>
+                {q.part === 'part1' && (
+                  <QuestionMediaView tableData={q.tableData} images={q.images} />
+                )}
               </div>
 
               {/* Part 1 Options */}

@@ -2,6 +2,7 @@ import { BookOpenCheck, CheckCircle2, RotateCcw, Search, Trash2 } from 'lucide-r
 import { useState } from 'react';
 import type { ExamPartType, MistakeItem } from '../types/study';
 import { BIOLOGY_TOPICS, formatPartLabel } from '../utils/examParser';
+import { QuestionMediaView } from './QuestionMediaView';
 
 interface MistakeBankViewProps {
   mistakes: MistakeItem[];
@@ -177,6 +178,8 @@ export function MistakeBankView({
               <h3 className="text-sm sm:text-[15px] font-bold leading-relaxed text-[#1F2937] dark:text-[#FAF4F6]">
                 {item.prompt}
               </h3>
+
+              <QuestionMediaView tableData={item.tableData} images={item.images} compact />
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                 <div className="rounded-xl bg-[#FFF7FA] dark:bg-[#2A2026] border border-[#F7DCE8] dark:border-[#3C2D35] p-3">
