@@ -39,7 +39,7 @@ export function Header({
           onClick={() => handleNavClick('overview')}
           className="text-left text-xl font-bold tracking-tight text-[#1F2937] dark:text-[#FAF4F6] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#BE185D] rounded-lg"
         >
-          BioSprint 30
+          BioBee🐝
         </button>
 
         {/* Zone 2: Concise single-line nav links */}
