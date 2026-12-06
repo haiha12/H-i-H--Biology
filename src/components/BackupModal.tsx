@@ -31,7 +31,7 @@ export function BackupModal({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `biosprint30-backup-${toLocalDateKey()}.json`;
+    a.download = `biobee-backup-${toLocalDateKey()}.json`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
